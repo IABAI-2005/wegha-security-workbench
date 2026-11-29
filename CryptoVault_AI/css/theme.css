@@ -1,0 +1,31 @@
+/* Warm dark redesign layer: loaded after style.css, remaps its tokens and flattens the chrome */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--bg-deep:#071321;--bg-main:#091827;--bg-card:#10263a;--bg-card-hover:#123047;--bg-input:#071827;--border:#1d3a52;--border-gold:#31536c;--border-strong:#28728a;
+--cyan:#27d7e8;--cyan-dim:rgba(39,215,232,.13);--gold:#f6c66a;--gold-dim:rgba(246,198,106,.13);--emerald:#41e0b2;--emerald-dim:rgba(65,224,178,.14);--rose:#ff687c;--rose-dim:rgba(255,104,124,.14);--violet:#a984ff;--violet-dim:rgba(169,132,255,.14);
+--text-primary:#efede8;--text-secondary:#a09c94;--text-muted:#77736c;--ac:#e4531d;--font-sans:'Plus Jakarta Sans','Segoe UI',system-ui,'Cairo',sans-serif;--shadow-glow:none;--shadow-gold:none;color-scheme:dark}
+[data-theme=light]{--bg-deep:#f3f0ec;--bg-main:#faf8f5;--bg-card:#fff;--bg-card-hover:#f7f4f0;--bg-input:#f4f1ed;--border:#ded7cf;--border-gold:#ded7cf;--border-strong:#e9b9a2;
+--cyan:#c9460f;--cyan-dim:rgba(201,70,15,.1);--gold:#9a6416;--gold-dim:rgba(154,100,22,.1);--emerald:#23805a;--emerald-dim:rgba(35,128,90,.1);--rose:#c4402e;--rose-dim:rgba(196,64,46,.1);--violet:#8a5a3f;--violet-dim:rgba(138,90,63,.1);
+--text-primary:#211f1c;--text-secondary:#5f5a53;--text-muted:#8a847c;color-scheme:light}
+body{background:var(--bg-deep);background-image:radial-gradient(circle at 80% -20%,#123b55 0,transparent 35%);font-family:var(--font-sans)}
+::-webkit-scrollbar-track{background:var(--bg-deep)}::-webkit-scrollbar-thumb{background:var(--border)}
+.sidebar{background:var(--bg-main);backdrop-filter:none}
+.brand-icon{background:var(--ac);border:0;color:#fff;box-shadow:none;font-family:var(--font-sans)}
+.card,.card-gold{backdrop-filter:none;box-shadow:none;border-color:var(--border)}.card:hover{border-color:color-mix(in srgb,var(--cyan) 40%,var(--border))}
+.nav-btn.active{background:var(--cyan-dim);border-color:transparent;box-shadow:none;color:var(--cyan)}
+.btn-primary{background:var(--ac);color:#fff;box-shadow:none}.btn-primary:hover{filter:brightness(1.1)}
+.btn-gold{background:var(--bg-card-hover);color:var(--text-primary);border:1px solid var(--border);box-shadow:none}.btn-gold:hover{border-color:var(--cyan)}
+.pill-btn.active{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:none}
+.page-eyebrow,.nav-section-label{text-transform:none;letter-spacing:0;font-family:var(--font-sans);color:var(--text-secondary)}
+.nav-section-label{font-size:.72rem;color:var(--text-muted)}
+.page-title{letter-spacing:-.03em;font-weight:700}.kpi-val{color:var(--text-primary)}
+.output-box{background:var(--bg-input);border-color:var(--border);color:var(--cyan)}
+.uni-badge{background:var(--bg-card);border-color:var(--border);color:var(--text-secondary)}.uni-badge strong{color:var(--text-primary)}
+.supervisor-banner{background:var(--bg-card);border-color:var(--border)}
+.ni{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px;margin-right:2px}
+.usr{display:flex;align-items:center;gap:8px;margin:10px 0 8px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card)}
+.usr i{width:30px;height:30px;border-radius:9px;background:var(--cyan-dim);color:var(--cyan);display:grid;place-items:center;font:600 12px var(--font-sans);font-style:normal;flex:none}
+.usr b{flex:1;font-size:.82rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usr button{height:30px;padding:0 10px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-secondary);border-radius:8px;cursor:pointer;font:500 .72rem var(--font-sans)}.usr button:hover{color:var(--text-primary);border-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.photo-avatar{overflow:hidden;padding:0!important;background:var(--bg-input)!important}.photo-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.member-card{background:linear-gradient(145deg,rgba(16,38,58,.96),rgba(11,28,44,.96))}

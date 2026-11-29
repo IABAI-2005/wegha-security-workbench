@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · WEGHA</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071321;--s1:#091827;--s2:#10263a;--ln:#1d3a52;--tx:#e8f2fb;--mu:#91a8bc;--ac:#27d7e8;--bad:#ff687c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg);color:var(--tx);font:14px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+.art{position:relative;overflow:hidden;background:radial-gradient(circle at 80% -20%,#123b55 0,transparent 45%),var(--s1);border-right:1px solid var(--ln);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.art h1{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.12;margin:0 0 14px;max-width:14ch}.art p{color:var(--mu);max-width:44ch;margin:0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em}.logo i{width:40px;height:40px;border-radius:11px;background:var(--ac);display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.art>*{position:relative}
+.form{display:grid;place-items:center;padding:32px}
+form{width:100%;max-width:370px}form h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}form>p{color:var(--mu);margin:0 0 24px}
+label{display:block;font-size:12px;color:var(--mu);margin:14px 0 5px}
+input{width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:11px 13px;font:inherit;color:inherit}
+input:focus{outline:2px solid var(--ac);outline-offset:1px}
+button{width:100%;margin-top:22px;height:44px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:600 14px inherit;cursor:pointer}button:hover{filter:brightness(1.08)}
+.err{color:var(--bad);font-size:12px;min-height:18px;margin-top:10px}.hint{margin-top:18px;padding:12px;border:1px dashed var(--ln);border-radius:10px;color:var(--mu);font-size:12px}.hint b{color:var(--tx);font-family:'JetBrains Mono',monospace;font-weight:500}
+@media(max-width:800px){body{grid-template-columns:1fr}.art{display:none}}
+@media(prefers-reduced-motion:reduce){#rain{display:none}}
+</style></head><body>
+<section class="art"><canvas id="rain" aria-hidden="true"></canvas>
+<div class="logo"><i>W</i>WEGHA</div>
+<div><h1>Explore security, encryption, and cryptanalysis.</h1><p>Classical and modern ciphers, DES, AES and RSA, with live calculators and an AI cryptanalyst inside one comfortable security workbench.</p></div>
+<small style="color:var(--mu)">WEGHA Security Workbench · Computer Security &amp; Cryptography</small></section>
+<section class="form"><form id="f"><h2>Sign in</h2><p>Use the demo account to open the suite.</p>
+<label for="u">Username</label><input id="u" autocomplete="username" required>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<div class="err" id="e" role="alert"></div><button>Sign in</button>
+<div class="hint">Demo access: any username with the password <b>wegha</b>. This sign-in runs in the browser only and does not protect real data.</div></form></section>
+<script>
+f.onsubmit=e=>{e.preventDefault();if(p.value!=='wegha'){document.getElementById('e').textContent='Wrong password. The demo password is wegha.';return}
+try{sessionStorage.setItem('wg_user',u.value.trim()||'Guest')}catch(x){}location.href='index.html'};
+const c=document.getElementById('rain'),x=c.getContext('2d');let w,h,cols,y;
+function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;cols=Math.floor(w/20);y=Array.from({length:cols},()=>Math.random()*h)}rs();addEventListener('resize',rs);
+(function d(){x.fillStyle='rgba(20,20,19,.12)';x.fillRect(0,0,w,h);x.fillStyle='#ff642d';x.font='13px JetBrains Mono, monospace';
+for(let i=0;i<cols;i++){x.fillText(String.fromCharCode(65+Math.random()*26),i*20,y[i]);y[i]=y[i]>h+Math.random()*900?0:y[i]+16}setTimeout(()=>requestAnimationFrame(d),70)})();
+</script></body></html>

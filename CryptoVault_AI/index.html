@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEGHA — Security Workbench</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script>try{var t=localStorage.getItem("cv_theme");if(t)document.documentElement.dataset.theme=t;if(!sessionStorage.getItem("wg_user"))location.replace("login.html")}catch(e){}</script>
+</head>
+<body>
+
+  <!-- Mobile Topbar -->
+  <header class="mobile-bar">
+    <div class="brand-logo">
+      <div class="brand-icon">W</div>
+      <div>
+        <div class="brand-title">WEGHA</div>
+        <div class="brand-sub">Security Workbench</div>
+      </div>
+    </div>
+    <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰ Menu</button>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <div class="brand-icon">W</div>
+          <div>
+            <div class="brand-title">WEGHA</div>
+            <div class="brand-sub">Classical &amp; Modern Suite</div>
+          </div>
+        </div>
+        <div class="uni-badge">
+          <strong>Delta University</strong> for Science &amp; Technology<br />
+          جامعة الدلتا للعلوم والتكنولوجيا
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-label">Command Center</div>
+        <button class="nav-btn active" data-view="overview">
+          <span>◈</span> Overview &amp; Taxonomy
+        </button>
+
+        <div class="nav-section-label">Classical Ciphers</div>
+        <button class="nav-btn" data-view="substitution">
+          <span>⚿</span> Substitution &amp; Kasiski
+          <span class="nav-badge">10</span>
+        </button>
+        <button class="nav-btn" data-view="transposition">
+          <span>⇄</span> Transposition, Rotor &amp; Stego
+          <span class="nav-badge">8</span>
+        </button>
+
+        <div class="nav-section-label">Modern Cryptography</div>
+        <button class="nav-btn" data-view="modern">
+          <span>⛨</span> DES, 3DES, AES, RSA &amp; Hash
+          <span class="nav-badge">6</span>
+        </button>
+
+        <div class="nav-section-label">AI &amp; Verification</div>
+        <button class="nav-btn" data-view="ai-lab">
+          <span>✦</span> AI Cryptanalyst Lab
+          <span class="nav-badge">AI</span>
+        </button>
+        <button class="nav-btn" data-view="testing">
+          <span>✓</span> Automated Test Suite
+          <span class="nav-badge">24</span>
+        </button>
+
+        <div class="nav-section-label">Project Credits</div>
+        <button class="nav-btn" data-view="team">
+          <span>◎</span> Team Workspace
+          <span class="nav-badge">8</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+      <div class="status-pill"><span class="status-dot"></span> WEGHA Engine Ready</div>
+        <div id="backendStatus">Offline-capable • Backend checking…</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+
+      <!-- ================================================================
+           VIEW 1: OVERVIEW & CIPHER TAXONOMY
+           ================================================================ -->
+      <section class="view-section active" id="view-overview">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Computer Security &amp; Cryptography • Full Interactive Platform</div>
+            <h1 class="page-title">WEGHA — Unified Security Workbench</h1>
+            <p class="page-desc">
+              A comfortable academic and practical workspace for Classical Substitution, Transposition, Rotor Machine,
+              Steganography, Modern Block Component, DES/2DES/3DES, AES-128/256, RSA, SHA Hashing, and Client-Side AI Cryptanalysis engine.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" data-jump="ai-lab">✦ Launch AI Cryptanalyst</button>
+            <button class="btn btn-gold" data-jump="testing">✓ Run 24 Lecture Tests</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="grid-4" style="margin-bottom: 22px;">
+          <div class="kpi-card">
+            <div class="kpi-val">24+</div>
+            <div class="kpi-label">Interactive Ciphers, Hashes &amp; Tools</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color: var(--gold);">100%</div>
+            <div class="kpi-label">Lecture Examples Verified Step-by-Step</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color: var(--emerald);">AI-ML</div>
+            <div class="kpi-label">Cipher Classifier, Auto-Cracker &amp; Tutor</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color: var(--violet);">8</div>
+            <div class="kpi-label">Dedicated Team Member Profiles</div>
+          </div>
+        </div>
+
+        <!-- Interactive Cipher Taxonomy Tree (Mirrors Lecture 3 & 4 Diagram) -->
+        <div class="card card-gold" style="margin-bottom: 22px;">
+          <div class="card-header">
+            <h2 class="card-title"><span>◈</span> Interactive Categories of Ciphers (Click Any Algorithm to Jump)</h2>
+            <span class="tag tag-gold">Lectures 2 – 5 Complete Hierarchy</span>
+          </div>
+
+          <div class="tree-container">
+            <div class="tree-node gold" data-jump="overview">CIPHERS &amp; INFORMATION SECURITY</div>
+
+            <div class="tree-branches">
+              <!-- Branch 1: Classical -->
+              <div class="tree-branch-card">
+                <div class="tree-node" data-jump="substitution">Classical Ciphers</div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--gold);font-weight:700;margin-bottom:6px;">Substitution (Mod 26)</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="substitution" data-sub="caesar">Caesar</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="additive">Additive</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="multiplicative">Multiplicative</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="affine">Affine</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="playfair">Playfair 5×5</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="hill">Hill 2×2 &amp; 3×3</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="vigenere">Vigenère</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="autokey">Autokey</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="otp">One-Time Pad</span>
+                    <span class="tree-chip" data-jump="substitution" data-sub="kasiski">Kasiski Attack</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--cyan);font-weight:700;margin-bottom:6px;">Transposition</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="transposition" data-sub="railfence">Rail Fence</span>
+                    <span class="tree-chip" data-jump="transposition" data-sub="rowtrans">Row (Keyless)</span>
+                    <span class="tree-chip" data-jump="transposition" data-sub="blocktrans">Block Keyed</span>
+                    <span class="tree-chip" data-jump="transposition" data-sub="columnar">Keyed Columnar</span>
+                    <span class="tree-chip" data-jump="transposition" data-sub="doubletrans">Double Transposition</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 2: Rotor & Stego -->
+              <div class="tree-branch-card">
+                <div class="tree-node" data-jump="transposition" data-sub="enigma">Rotor Machines &amp; Steganography</div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--gold);font-weight:700;margin-bottom:6px;">Electro-Mechanical</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="transposition" data-sub="enigma">Enigma 3-Rotor</span>
+                    <span class="tree-chip" data-jump="transposition" data-sub="enigma">Plugboard + Reflector B</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--cyan);font-weight:700;margin-bottom:6px;">Covered Writing</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="transposition" data-sub="stego">Image LSB Stego</span>
+                    <span class="tree-chip" data-jump="transposition" data-sub="stego">Cover-Text Zero-Width</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--emerald);font-weight:700;margin-bottom:6px;">AI Cryptanalysis</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="ai-lab">AI Cipher Classifier</span>
+                    <span class="tree-chip" data-jump="ai-lab">Auto-Cracker</span>
+                    <span class="tree-chip" data-jump="ai-lab">Security Auditor</span>
+                    <span class="tree-chip" data-jump="ai-lab">AI Crypto Tutor</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 3: Modern -->
+              <div class="tree-branch-card">
+                <div class="tree-node" data-jump="modern">Modern Cryptography</div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--gold);font-weight:700;margin-bottom:6px;">Block Components &amp; Symmetric</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="modern" data-sub="components">P-Box / S-Box / XOR / Shift</span>
+                    <span class="tree-chip" data-jump="modern" data-sub="des">DES (16 Feistel Rounds)</span>
+                    <span class="tree-chip" data-jump="modern" data-sub="des">Double DES (MITM)</span>
+                    <span class="tree-chip" data-jump="modern" data-sub="des">Triple DES (2 &amp; 3-Key)</span>
+                    <span class="tree-chip" data-jump="modern" data-sub="aes">AES-128 &amp; AES-256</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--cyan);font-weight:700;margin-bottom:6px;">Asymmetric &amp; Hashing</div>
+                  <div class="tree-sub-list">
+                    <span class="tree-chip" data-jump="modern" data-sub="rsa">RSA (Public/Private Key)</span>
+                    <span class="tree-chip" data-jump="modern" data-sub="hashing">SHA-256 / SHA-512 / SHA-1</span>
+                    <span class="tree-chip" data-jump="modern" data-sub="hashing">Avalanche Effect Lab</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: CLASSICAL SUBSTITUTION & KASISKI
+           ================================================================ -->
+      <section class="view-section" id="view-substitution">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Study Guide • Sections 2 – 5 • All Arithmetic Mod 26 (A=0 … Z=25)</div>
+            <h1 class="page-title">Classical Substitution Ciphers &amp; Kasiski Cryptanalysis</h1>
+            <p class="page-desc">
+              Every substitution cipher with live input validation, one-click verified Lecture Examples, and step-by-step mathematical verification tables.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mod-26 Alphabet Reference Bar -->
+        <div class="card" style="margin-bottom: 18px; padding: 14px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--cyan);">Mod-26 Alphabet Reference (A=0 … Z=25)</span>
+            <span style="font-size:0.75rem; color:var(--text-secondary); font-family:var(--font-mono);">
+              Valid Multiplicative Keys gcd(K,26)=1: <strong style="color:var(--gold);">1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25</strong> (K=13 &amp; evens invalid)
+            </span>
+          </div>
+          <div class="alpha-strip" id="alphaRefStrip"></div>
+        </div>
+
+        <!-- Algorithm Selector Pills -->
+        <div class="pill-bar" id="subPillBar">
+          <button class="pill-btn active" data-subtab="caesar">1. Caesar</button>
+          <button class="pill-btn" data-subtab="additive">2. Additive</button>
+          <button class="pill-btn" data-subtab="multiplicative">3. Multiplicative</button>
+          <button class="pill-btn" data-subtab="affine">4. Affine</button>
+          <button class="pill-btn" data-subtab="playfair">5. Playfair 5×5</button>
+          <button class="pill-btn" data-subtab="hill">6. Hill (2×2 &amp; 3×3)</button>
+          <button class="pill-btn" data-subtab="vigenere">7. Vigenère</button>
+          <button class="pill-btn" data-subtab="autokey">8. Autokey</button>
+          <button class="pill-btn" data-subtab="otp">9. One-Time Pad</button>
+          <button class="pill-btn" data-subtab="kasiski">10. Kasiski Attack</button>
+        </div>
+
+        <!-- Unified Substitution Workspace Card -->
+        <div class="card" id="subWorkspace">
+          <div class="formula-strip" id="subFormulaStrip"></div>
+
+          <div class="grid-2">
+            <!-- Input Panel -->
+            <div>
+              <div class="form-group">
+                <label class="form-label">
+                  <span id="subInputLabel">Plaintext / Ciphertext (A–Z)</span>
+                  <button class="btn btn-gold btn-sm" id="subLoadExampleBtn">⚡ Load Lecture Example</button>
+                </label>
+                <textarea class="form-textarea" id="subTextInput" placeholder="Enter message..."></textarea>
+              </div>
+
+              <!-- Dynamic Key Fields Container -->
+              <div id="subKeyContainer"></div>
+
+              <div class="btn-group" id="subActionBtns">
+                <button class="btn btn-primary" id="subEncryptBtn">🔒 Encrypt</button>
+                <button class="btn btn-outline" id="subDecryptBtn">🔓 Decrypt</button>
+                <button class="btn btn-ghost" id="subSwapBtn">⇅ Use Output as Input</button>
+              </div>
+            </div>
+
+            <!-- Output & Visual Panel -->
+            <div>
+              <div class="output-label">
+                <span>Result Output</span>
+                <button class="btn btn-ghost btn-sm" id="subCopyBtn">📋 Copy</button>
+              </div>
+              <div class="output-box" id="subOutputBox">Output will appear here...</div>
+
+              <!-- Extra visual area (Playfair 5x5 grid / Hill K^-1 / Kasiski summary) -->
+              <div id="subExtraVisual" style="margin-top: 14px;"></div>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Table -->
+          <div id="subStepsContainer" style="margin-top: 18px;"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: TRANSPOSITION, ROTOR MACHINES & STEGANOGRAPHY
+           ================================================================ -->
+      <section class="view-section" id="view-transposition">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Lecture 3 Part 2 • Permutation, Mechanical Rotors &amp; Covered Writing</div>
+            <h1 class="page-title">Transposition Ciphers, Enigma Rotor Machine &amp; Steganography</h1>
+            <p class="page-desc">
+              All 6 Classical Transposition schemes with matrix visualizers, a working 3-Rotor Enigma machine, and real LSB Image + Zero-Width Text Steganography.
+            </p>
+          </div>
+        </div>
+
+        <div class="pill-bar" id="transPillBar">
+          <button class="pill-btn active" data-transtab="railfence">1. Rail Fence</button>
+          <button class="pill-btn" data-transtab="rowtrans">2. Row (Keyless)</button>
+          <button class="pill-btn" data-transtab="blocktrans">3. Block Keyed</button>
+          <button class="pill-btn" data-transtab="columnar">4. Keyed Columnar</button>
+          <button class="pill-btn" data-transtab="doubletrans">5. Double Transposition</button>
+          <button class="pill-btn" data-transtab="enigma">6. Enigma 3-Rotor</button>
+          <button class="pill-btn" data-transtab="stego">7. Steganography Studio</button>
+        </div>
+
+        <!-- Transposition & Enigma Workspace -->
+        <div class="card" id="transWorkspace">
+          <div class="formula-strip" id="transFormulaStrip"></div>
+          <div class="grid-2">
+            <div>
+              <div class="form-group">
+                <label class="form-label">
+                  <span id="transInputLabel">Message Text</span>
+                  <button class="btn btn-gold btn-sm" id="transLoadExampleBtn">⚡ Load Lecture Example</button>
+                </label>
+                <textarea class="form-textarea" id="transTextInput" placeholder="Enter message..."></textarea>
+              </div>
+              <div id="transKeyContainer"></div>
+              <div class="btn-group">
+                <button class="btn btn-primary" id="transEncryptBtn">🔒 Encrypt</button>
+                <button class="btn btn-outline" id="transDecryptBtn">🔓 Decrypt</button>
+                <button class="btn btn-ghost" id="transSwapBtn">⇅ Swap Output → Input</button>
+              </div>
+            </div>
+            <div>
+              <div class="output-label">
+                <span>Result Output</span>
+                <button class="btn btn-ghost btn-sm" id="transCopyBtn">📋 Copy</button>
+              </div>
+              <div class="output-box" id="transOutputBox">Result will appear here...</div>
+              <div id="transExtraVisual" style="margin-top: 14px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Steganography Dedicated Studio (Shown when tab = stego) -->
+        <div id="stegoWorkspace" class="stack-20" style="display:none;">
+          <div class="grid-2">
+            <!-- Image LSB Steganography -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🖼 Image LSB Steganography (PNG Pixel Bit Hiding)</h3>
+                <span class="tag tag-cyan">Real Canvas LSB</span>
+              </div>
+              <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
+                Embeds secret UTF-8 bytes invisibly into the Least Significant Bits (LSB) of image pixels without visible distortion.
+              </p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Upload Cover or Stego Image</label>
+                  <input type="file" accept="image/*" class="form-input" id="stegoImgInput" />
+                </div>
+                <div class="form-group" style="flex:0 0 auto;">
+                  <button class="btn btn-gold btn-sm" id="stegoGenSampleBtn">⚡ Generate Sample Image</button>
+                </div>
+              </div>
+              <canvas id="stegoCanvas" class="stego-canvas" width="420" height="200"></canvas>
+              <div class="form-group" style="margin-top:12px;">
+                <label class="form-label">Secret Message to Hide inside Image</label>
+                <input type="text" class="form-input" id="stegoImgSecret" value="Delta University Secret Mission 2026" />
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" id="stegoImgHideBtn">🔒 Hide in Image</button>
+                <button class="btn btn-outline btn-sm" id="stegoImgExtractBtn">🔓 Extract Hidden Message</button>
+                <button class="btn btn-emerald btn-sm" id="stegoImgDownloadBtn">⬇ Download Stego PNG</button>
+              </div>
+              <div class="output-box" id="stegoImgStatus" style="margin-top:12px; font-size:0.85rem;">Generate or upload an image to begin.</div>
+            </div>
+
+            <!-- Text Zero-Width Steganography -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📝 Cover-Text Steganography (Zero-Width Unicode)</h3>
+                <span class="tag tag-gold">Message-in-Message</span>
+              </div>
+              <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
+                Hides a secret binary payload inside invisible zero-width characters embedded seamlessly within a normal cover sentence.
+              </p>
+              <div class="form-group">
+                <label class="form-label">Visible Cover Message</label>
+                <input type="text" class="form-input" id="stegoCoverText" value="Meet me at the library at 3 PM for cryptography study." />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hidden Secret Message</label>
+                <input type="text" class="form-input" id="stegoTextSecret" value="KEY=MONARCHY" />
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" id="stegoTextHideBtn">🔒 Embed Secret</button>
+                <button class="btn btn-outline btn-sm" id="stegoTextExtractBtn">🔓 Extract from Box Below</button>
+                <button class="btn btn-ghost btn-sm" id="stegoTextCopyBtn">📋 Copy Stego Text</button>
+              </div>
+              <div class="form-group" style="margin-top:12px;">
+                <label class="form-label">Stego Carrier Text (looks normal, carries hidden bits!)</label>
+                <textarea class="form-textarea" id="stegoTextOutput" placeholder="Stego text appears here..."></textarea>
+              </div>
+              <div class="output-box" id="stegoTextResult" style="font-size:0.86rem;">Extracted secret will appear here...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: MODERN CRYPTOGRAPHY & HASHING
+           ================================================================ -->
+      <section class="view-section" id="view-modern">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Lectures 4 &amp; 5 • Pure-JS FIPS Standards • Offline-Guaranteed</div>
+            <h1 class="page-title">Modern Block Components, DES/3DES, AES, RSA &amp; Hashing</h1>
+            <p class="page-desc">
+              Interactive P-Box/S-Box/XOR/Shift labs, full 16-round Feistel DES with round trace, 2DES/3DES, AES-128/256, BigInt RSA, and SHA-256/512/1 with Avalanche heatmap.
+            </p>
+          </div>
+        </div>
+
+        <div class="pill-bar" id="modPillBar">
+          <button class="pill-btn active" data-modtab="components">1. Block Components Lab</button>
+          <button class="pill-btn" data-modtab="des">2. DES / 2DES / 3DES</button>
+          <button class="pill-btn" data-modtab="aes">3. AES-128 &amp; AES-256</button>
+          <button class="pill-btn" data-modtab="rsa">4. RSA Asymmetric</button>
+          <button class="pill-btn" data-modtab="hashing">5. Hashing &amp; Avalanche</button>
+        </div>
+
+        <!-- 4.1 Modern Block Cipher Components Lab -->
+        <div id="mod-components" class="stack-20">
+          <div class="grid-2">
+            <!-- P-Box Lab -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🔀 P-Box Permutation Lab (Straight / Expansion / Compression)</h3>
+                <button class="btn btn-gold btn-sm" id="pboxLectureBtn">⚡ Slide 7 Example</button>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Input Bits (Binary)</label>
+                  <input type="text" class="form-input" id="pboxInput" value="1011" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">P-Box Mapping Table (1-indexed)</label>
+                  <input type="text" class="form-input" id="pboxTable" value="4 2 3" />
+                </div>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" id="pboxRunBtn">Run P-Box</button>
+                <button class="btn btn-ghost btn-sm" id="pboxPresetStraight">Straight (4→4)</button>
+                <button class="btn btn-ghost btn-sm" id="pboxPresetExpand">Expansion (3→5)</button>
+              </div>
+              <div id="pboxOutput" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- Bitwise Ops Lab -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">⚙ Bitwise Ops: XOR, Circular Shift, Swap &amp; Split</h3>
+                <button class="btn btn-gold btn-sm" id="bitOpLectureBtn">⚡ Slide 14 Example</button>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Operation</label>
+                  <select class="form-select" id="bitOpType">
+                    <option value="shiftLeft">Circular Shift Left</option>
+                    <option value="shiftRight">Circular Shift Right</option>
+                    <option value="xor">Exclusive-OR (XOR)</option>
+                    <option value="swap">Swap Halves (k = n/2)</option>
+                    <option value="split">Split &amp; Combine</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Input Bits (x)</label>
+                  <input type="text" class="form-input" id="bitOpA" value="01110011" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" id="bitOpParamLabel">Shift Count / Key Bits</label>
+                  <input type="text" class="form-input" id="bitOpB" value="3" />
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="bitOpRunBtn">Execute Bit Operation</button>
+              <div id="bitOpOutput" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <!-- S-Box DES Interactive Lookup Lab -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🧩 DES S-Box 6-to-4 Bit Lookup Visualizer (S1 – S8)</h3>
+              <div class="btn-group" style="margin:0;">
+                <button class="btn btn-gold btn-sm" id="sboxEx1Btn">⚡ S1(100011) → 1100</button>
+                <button class="btn btn-gold btn-sm" id="sboxEx8Btn">⚡ S8(000000) → 1101</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">6-Bit Input (Outer 2 bits = Row, Middle 4 bits = Col)</label>
+                <input type="text" class="form-input" id="sboxInput" value="100011" maxlength="6" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Select DES S-Box</label>
+                <select class="form-select" id="sboxSelect">
+                  <option value="1">S-Box 1 (S1)</option>
+                  <option value="2">S-Box 2 (S2)</option>
+                  <option value="3">S-Box 3 (S3)</option>
+                  <option value="4">S-Box 4 (S4)</option>
+                  <option value="5">S-Box 5 (S5)</option>
+                  <option value="6">S-Box 6 (S6)</option>
+                  <option value="7">S-Box 7 (S7)</option>
+                  <option value="8">S-Box 8 (S8)</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex:0 0 auto;">
+                <button class="btn btn-primary" id="sboxRunBtn">Lookup S-Box</button>
+              </div>
+            </div>
+            <div id="sboxResult"></div>
+          </div>
+        </div>
+
+        <!-- 4.2 DES / Double DES / Triple DES -->
+        <div id="mod-des" class="card" style="display:none;">
+          <div class="formula-strip">
+            <span><strong>DES (FIPS 46-3):</strong> 64-bit Block • 56-bit Effective Key (64-bit w/ Parity) • 16 Feistel Rounds • <code>Lᵢ = Rᵢ₋₁, Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, Kᵢ)</code></span>
+            <span class="tag tag-gold">2DES MITM: 2⁵⁷ | 3DES: EDE</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">DES Mode</label>
+                  <select class="form-select" id="desVariant">
+                    <option value="des">Single DES (56-bit key)</option>
+                    <option value="2des">Double DES (2 Keys — MITM Demo)</option>
+                    <option value="3des2">Triple DES (2-Key EDE — 112-bit)</option>
+                    <option value="3des3">Triple DES (3-Key EDE — 168-bit)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Input Format</label>
+                  <select class="form-select" id="desInputType">
+                    <option value="hex">64-bit Hex Block (NIST / Lecture)</option>
+                    <option value="text">UTF-8 Text (PKCS#7 Padding)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  <span>Plaintext / Ciphertext</span>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn btn-gold btn-sm" id="desNistBtn">⚡ NIST Vector</button>
+                    <button class="btn btn-ghost btn-sm" id="desIpTestBtn">⚡ Lecture IP Test</button>
+                  </div>
+                </label>
+                <textarea class="form-textarea" id="desInput">0123456789ABCDEF</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Key 1 (16 Hex Chars or 8-Char Text)</label>
+                <input type="text" class="form-input" id="desKey1" value="133457799BBCDFF1" />
+              </div>
+              <div class="form-group" id="desKey2Wrap" style="display:none;">
+                <label class="form-label">Key 2 (16 Hex Chars or 8-Char Text)</label>
+                <input type="text" class="form-input" id="desKey2" value="0E329232EA6D0D73" />
+              </div>
+              <div class="form-group" id="desKey3Wrap" style="display:none;">
+                <label class="form-label">Key 3 (16 Hex Chars or 8-Char Text)</label>
+                <input type="text" class="form-input" id="desKey3" value="AABB09182736CCDD" />
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary" id="desEncryptBtn">🔒 Encrypt</button>
+                <button class="btn btn-outline" id="desDecryptBtn">🔓 Decrypt</button>
+                <button class="btn btn-ghost" id="desSwapBtn">⇅ Swap</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="output-label">
+                <span>DES Output</span>
+                <button class="btn btn-ghost btn-sm" id="desCopyBtn">📋 Copy</button>
+              </div>
+              <div class="output-box" id="desOutputBox">Click Encrypt or Decrypt to run DES...</div>
+              <div id="desMetaInfo" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <details class="trace-box" id="desTraceDetails" open>
+            <summary>🔍 Expand 16-Round Feistel Trace (IP, K₁…K₁₆, Lᵢ, Rᵢ, FP)</summary>
+            <div id="desRoundTrace" style="margin-top:10px;">Run DES to inspect every single Feistel round.</div>
+          </details>
+        </div>
+
+        <!-- 4.3 AES-128 & AES-256 -->
+        <div id="mod-aes" class="card" style="display:none;">
+          <div class="formula-strip">
+            <span><strong>AES (FIPS 197 — Non-Feistel SPN):</strong> 128-bit Block • SubBytes, ShiftRows, MixColumns, AddRoundKey • <code>AES-128 (10 Rounds) / AES-256 (14 Rounds)</code></span>
+            <span class="tag tag-emerald">Current Industry Standard</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Key Strength</label>
+                  <select class="form-select" id="aesKeySize">
+                    <option value="128">AES-128 (10 Rounds)</option>
+                    <option value="256" selected>AES-256 (14 Rounds)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mode</label>
+                  <select class="form-select" id="aesMode">
+                    <option value="cbc">CBC Text Mode (Random 128-bit IV + PKCS#7)</option>
+                    <option value="ecb-hex">ECB Raw 128-bit Hex Block (NIST Vector)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">
+                  <span>Plaintext / Hex Ciphertext</span>
+                  <button class="btn btn-gold btn-sm" id="aesNistBtn">⚡ Load NIST AES-128 Vector</button>
+                </label>
+                <textarea class="form-textarea" id="aesInput">Confidential report from Delta University Cryptography Lab!</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Secret Passphrase or Raw Hex Key (32 or 64 hex chars)</label>
+                <input type="text" class="form-input" id="aesKey" value="DeltaCyberVault#2026!" />
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary" id="aesEncryptBtn">🔒 Encrypt AES</button>
+                <button class="btn btn-outline" id="aesDecryptBtn">🔓 Decrypt AES</button>
+                <button class="btn btn-ghost" id="aesSwapBtn">⇅ Swap</button>
+              </div>
+            </div>
+            <div>
+              <div class="output-label">
+                <span>AES Result (IV + Ciphertext Hex in CBC Mode)</span>
+                <button class="btn btn-ghost btn-sm" id="aesCopyBtn">📋 Copy</button>
+              </div>
+              <div class="output-box" id="aesOutputBox">AES output will appear here...</div>
+              <div id="aesMeta" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.4 RSA Asymmetric -->
+        <div id="mod-rsa" class="card" style="display:none;">
+          <div class="formula-strip">
+            <span><strong>RSA Public-Key Cipher:</strong> <code>n = p·q</code>, <code>φ(n) = (p-1)(q-1)</code>, <code>e·d ≡ 1 (mod φ(n))</code> | Enc: <code>C = Mᵉ mod n</code> | Dec: <code>M = Cᵈ mod n</code></span>
+            <span class="tag tag-violet">Asymmetric Key</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Prime p</label>
+                  <input type="text" class="form-input" id="rsaP" value="61" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Prime q</label>
+                  <input type="text" class="form-input" id="rsaQ" value="53" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Public Exponent e (optional)</label>
+                  <input type="text" class="form-input" id="rsaE" value="17" />
+                </div>
+              </div>
+              <div class="btn-group" style="margin-bottom:14px;">
+                <button class="btn btn-gold btn-sm" id="rsaGenBtn">⚡ Generate Key Pair</button>
+                <button class="btn btn-ghost btn-sm" id="rsaBigPresetBtn">Larger Primes (1009, 1013)</button>
+              </div>
+              <div id="rsaKeyDisplay" class="output-box" style="font-size:0.84rem; margin-bottom:14px;">Click Generate Key Pair...</div>
+
+              <div class="form-group">
+                <label class="form-label">Message (Text to Encrypt, or Space-Separated Numbers to Decrypt)</label>
+                <textarea class="form-textarea" id="rsaInput">DELTA CRYPTO</textarea>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary" id="rsaEncryptBtn">🔒 Encrypt (Public Key e, n)</button>
+                <button class="btn btn-outline" id="rsaDecryptBtn">🔓 Decrypt (Private Key d, n)</button>
+                <button class="btn btn-ghost" id="rsaSwapBtn">⇅ Swap</button>
+              </div>
+            </div>
+            <div>
+              <div class="output-label">
+                <span>RSA Result</span>
+                <button class="btn btn-ghost btn-sm" id="rsaCopyBtn">📋 Copy</button>
+              </div>
+              <div class="output-box" id="rsaOutputBox">RSA output will appear here...</div>
+              <div id="rsaSteps" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.5 Cryptographic Hashing & Avalanche Lab -->
+        <div id="mod-hashing" class="stack-20" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🔐 Cryptographic Hash Generator (SHA-256 / SHA-512 / SHA-1)</h3>
+              <span class="tag tag-emerald">One-Way Digests • Pure JS</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Input Message (Updates Live)</label>
+              <textarea class="form-textarea" id="hashInput" style="min-height:70px;">Delta University Cryptography Project 2026</textarea>
+            </div>
+            <div class="stack-20" style="gap:12px;">
+              <div>
+                <div class="output-label"><span>SHA-256 (256 bits / 64 hex chars)</span><button class="btn btn-ghost btn-sm" data-copy-target="hashOut256">📋 Copy</button></div>
+                <div class="output-box" id="hashOut256" style="font-size:0.85rem;"></div>
+              </div>
+              <div>
+                <div class="output-label"><span>SHA-512 (512 bits / 128 hex chars)</span><button class="btn btn-ghost btn-sm" data-copy-target="hashOut512">📋 Copy</button></div>
+                <div class="output-box" id="hashOut512" style="font-size:0.8rem;"></div>
+              </div>
+              <div>
+                <div class="output-label"><span>SHA-1 (160 bits / 40 hex chars — Legacy)</span><button class="btn btn-ghost btn-sm" data-copy-target="hashOut1">📋 Copy</button></div>
+                <div class="output-box" id="hashOut1" style="font-size:0.85rem; color:var(--gold);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Avalanche Effect Comparator -->
+          <div class="card card-gold">
+            <div class="card-header">
+              <h3 class="card-title">⚡ Avalanche Effect Comparator (1-Character Flip → ~50% Bits Flip)</h3>
+              <span class="tag tag-gold" id="avalancheBadge">0% Changed</span>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Input A</label>
+                <input type="text" class="form-input" id="avalA" value="Cryptography" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Input B (Change just 1 letter!)</label>
+                <input type="text" class="form-input" id="avalB" value="cryptography" />
+              </div>
+            </div>
+            <div id="avalancheViz"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 5: AI CRYPTANALYST & SMART ADVISOR LAB (2.0 / 2.0 MARKS)
+           ================================================================ -->
+      <section class="view-section" id="view-ai-lab">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">WEGHA Intelligence • Working AI Integration</div>
+            <h1 class="page-title">AI Cryptanalyst, Cipher Classifier &amp; Crypto Tutor</h1>
+            <p class="page-desc">
+              Statistical machine-learning feature extractor (Shannon Entropy, Index of Coincidence, Chi-Squared, Kasiski Periodicity), automated cipher cracker, key strength auditor, and AI tutor.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <!-- Module 1: AI Cipher Classifier & Auto-Cracker -->
+          <div class="card card-gold">
+            <div class="card-header">
+              <h3 class="card-title">✦ AI Cipher Identifier &amp; Auto-Cracker</h3>
+              <span class="tag tag-gold">ML / Statistical AI</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">
+                <span>Paste Unknown Ciphertext or Hash</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-ghost btn-sm" id="aiSampleCaesar">Sample Caesar</button>
+                  <button class="btn btn-ghost btn-sm" id="aiSampleVig">Sample Vigenère</button>
+                  <button class="btn btn-ghost btn-sm" id="aiSampleSha">Sample SHA-256</button>
+                </div>
+              </label>
+              <textarea class="form-textarea" id="aiCipherInput" placeholder="Paste ciphertext (e.g., CHEUD, HTRJGT, LXFOPVEFRNHR, or hex hash)...">WKH TXLFN EURZQ IRA MXPSV RYHU WKH ODCB GRJ DWWDFN DW GDZQ</textarea>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="aiClassifyBtn">🔍 AI Identify Cipher</button>
+              <button class="btn btn-gold" id="aiCrackBtn">⚡ AI Auto-Crack Plaintext</button>
+            </div>
+            <div id="aiClassifyOut" style="margin-top:16px;"></div>
+            <div id="aiCrackOut" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- Module 2 & 3: Security Auditor + AI Tutor -->
+          <div class="stack-20">
+            <!-- Security Auditor -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🛡 AI Key Strength Auditor &amp; Recommender</h3>
+                <span class="tag tag-emerald">Real-Time Risk AI</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Use-Case Scenario</label>
+                  <select class="form-select" id="aiScenario">
+                    <option value="messaging">Secure Messaging / Data Transfer</option>
+                    <option value="passwords">User Password Storage</option>
+                    <option value="integrity">File Integrity Verification</option>
+                    <option value="legacy">Legacy Banking (DES / 3DES)</option>
+                    <option value="stego">Covert Channel (Steganography)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Test Your Secret Key / Passphrase</label>
+                  <input type="text" class="form-input" id="aiKeyAuditInput" value="Delta@Crypto2026!" />
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" id="aiAuditBtn">Run Security Audit</button>
+              <div id="aiAuditOut" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- AI Crypto Tutor -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🤖 AI Cryptography Tutor (Course-Trained)</h3>
+                <span class="tag tag-cyan" id="aiTutorModeTag">Offline KB Ready</span>
+              </div>
+              <div class="chat-window" id="aiChatWindow">
+                <div class="chat-msg ai">
+                  <strong>WEGHA AI:</strong> Ask me anything from Lectures 2–5 — like <em>"Explain Confusion vs Diffusion"</em>, <em>"Why is K=13 invalid?"</em>, <em>"How does Double DES MITM work?"</em>, or <em>"Explain DES S-box lookup"</em>.
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom:8px;">
+                <input type="text" class="form-input" id="aiChatInput" placeholder="Ask a cryptography question..." style="flex:1;" />
+                <button class="btn btn-primary btn-sm" id="aiChatSendBtn">Send ↵</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                <button class="btn btn-ghost btn-sm ai-quick-q">Confusion vs Diffusion</button>
+                <button class="btn btn-ghost btn-sm ai-quick-q">Why is K=13 invalid?</button>
+                <button class="btn btn-ghost btn-sm ai-quick-q">Double DES MITM vs 3DES</button>
+                <button class="btn btn-ghost btn-sm ai-quick-q">Feistel vs Non-Feistel</button>
+              </div>
+              <details style="font-size:0.78rem; color:var(--text-secondary);">
+                <summary style="cursor:pointer; color:var(--gold);">Optional: Connect Live Gemini API Key (for open-ended presentation Q&amp;A)</summary>
+                <input type="password" class="form-input" id="aiGeminiKey" placeholder="Paste optional Gemini API key (never saved to server)" style="margin-top:8px; font-size:0.78rem;" />
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 6: AUTOMATED TEST SUITE (2.5 / 2.5 MARKS)
+           ================================================================ -->
+      <section class="view-section" id="view-testing">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">WEGHA Verification • Implementation &amp; Testing</div>
+            <h1 class="page-title">Automated Verification &amp; Lecture Test Suite</h1>
+            <p class="page-desc">
+              Runs live unit tests against every worked example from the Study Guide and Lectures 3–5, negative error-handling checks, NIST DES/AES/SHA vectors, and AI auto-cracking.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-emerald" id="runTestsBtn">▶ Run All 24 Tests</button>
+            <button class="btn btn-outline" id="exportTestsBtn">⬇ Export Test Report</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="kpi-card">
+            <div class="kpi-val" id="testPassedVal" style="color:var(--emerald);">—</div>
+            <div class="kpi-label">Tests Passed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="testFailedVal" style="color:var(--rose);">—</div>
+            <div class="kpi-label">Tests Failed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="testTotalVal">24</div>
+            <div class="kpi-label">Total Test Cases</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="testTimeVal" style="color:var(--gold);">—</div>
+            <div class="kpi-label">Execution Time</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📋 Test Execution Console</h3>
+            <span class="tag tag-cyan" id="testStatusTag">Ready</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Category</th>
+                  <th>Test Case</th>
+                  <th>Expected</th>
+                  <th>Actual Result</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="testResultsBody">
+                <tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:24px;">Click "Run All 24 Tests" above to execute full verification.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 7: TEAM WORKSPACE
+           ================================================================ -->
+      <section class="view-section" id="view-team">
+        <div class="page-header">
+          <div>
+            <div class="page-eyebrow">Computer Security &amp; Cryptography Project • Delta University</div>
+            <h1 class="page-title">Team Workspace</h1>
+            <p class="page-desc">
+              أضف صورة كل عضو، الاسم الثلاثي، الـID، ودوره داخل الفريق من نفس الصفحة.
+            </p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-gold" id="teamEditToggleBtn">✎ Edit Team</button>
+          </div>
+        </div>
+
+        <!-- Inline Quick-Edit Panel (Hidden by default) -->
+        <div class="card card-gold" id="teamEditorPanel" style="display:none; margin-bottom:22px;">
+          <div class="card-header">
+            <h3 class="card-title">✎ Edit Team Members</h3>
+            <div class="btn-group" style="margin:0;">
+              <button class="btn btn-emerald btn-sm" id="teamSaveEditsBtn">💾 Save Changes</button>
+              <button class="btn btn-ghost btn-sm" id="teamResetEditsBtn">↺ Reset Defaults</button>
+            </div>
+          </div>
+          <div class="grid-2" id="teamEditorGrid"></div>
+        </div>
+
+        <!-- 8 Member Cards Grid -->
+        <div class="team-grid" id="teamCardsGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts (Regular script tags — 100% file:// compatible, zero CORS issues!) -->
+  <script src="js/classical.js"></script>
+  <script src="js/modern.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/team.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shell.js"></script>
+</body>
+</html>
