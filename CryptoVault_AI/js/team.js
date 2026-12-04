@@ -16,6 +16,15 @@ const PROJECT_METADATA = {
 const DEFAULT_TEAM_MEMBERS = [
   {
     slot: "01",
+    name: "Ismail Ahmed Becher",
+    studentId: "4241627",
+    role: "Team Lead & System Architecture",
+    bio: "Leads platform architecture, module integration, and final security-workbench verification.",
+    photo: "assets/team/ismail-ahmed-becher.jpeg",
+    tags: ["Architecture", "Integration", "Lead"]
+  },
+  {
+    slot: "02",
     name: "Mohamed Ashraf Fouad",
     studentId: "4241545",
     role: "Classical Cipher Engineering",
@@ -24,7 +33,7 @@ const DEFAULT_TEAM_MEMBERS = [
     tags: ["Classical", "Transposition", "Testing"]
   },
   {
-    slot: "02",
+    slot: "03",
     name: "Fares Ahmed Adel",
     studentId: "4241131",
     role: "Cryptography Labs",
@@ -33,7 +42,7 @@ const DEFAULT_TEAM_MEMBERS = [
     tags: ["Caesar", "Affine", "Mod-26"]
   },
   {
-    slot: "03",
+    slot: "04",
     name: "Mohamed Mahmoud Abdelkhaleq",
     studentId: "4241177",
     role: "Modern Cryptography",
@@ -42,7 +51,7 @@ const DEFAULT_TEAM_MEMBERS = [
     tags: ["Playfair", "Hill", "Kasiski"]
   },
   {
-    slot: "04",
+    slot: "05",
     name: "Mohamed Refaat Khafagy",
     studentId: "4241567",
     role: "Verification & Testing",
@@ -51,22 +60,13 @@ const DEFAULT_TEAM_MEMBERS = [
     tags: ["Transposition", "Enigma", "Rotors"]
   },
   {
-    slot: "05",
+    slot: "06",
     name: "Haitham Hamed",
     studentId: "4231522",
     role: "Security Operations",
     bio: "Supports threat-analysis workflows, system checks, and security-readiness reporting.",
     photo: "assets/team/haitham-hamed.png",
     tags: ["DES", "3DES", "S-Box / P-Box"]
-  },
-  {
-    slot: "06",
-    name: "Ismail Ahmed Becher",
-    studentId: "4241627",
-    role: "Team Lead & System Architecture",
-    bio: "Leads platform architecture, module integration, and final security-workbench verification.",
-    photo: "assets/team/ismail-ahmed-becher.jpeg",
-    tags: ["Architecture", "Integration", "Lead"]
   },
   {
     slot: "07",

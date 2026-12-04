@@ -30,8 +30,9 @@ button{width:100%;margin-top:22px;height:44px;border:0;border-radius:10px;backgr
 <div class="err" id="e" role="alert"></div><button>Sign in</button>
 <div class="hint">Demo access: any username with the password <b>wegha</b>. This sign-in runs in the browser only and does not protect real data.</div></form></section>
 <script>
-f.onsubmit=e=>{e.preventDefault();if(p.value!=='wegha'){document.getElementById('e').textContent='Wrong password. The demo password is wegha.';return}
-try{sessionStorage.setItem('wg_user',u.value.trim()||'Guest')}catch(x){}location.href='index.html'};
+const form=document.getElementById('f'),username=document.getElementById('u'),password=document.getElementById('p'),error=document.getElementById('e');
+form.onsubmit=e=>{e.preventDefault();if(password.value!=='wegha'){error.textContent='Wrong password. The demo password is wegha.';return}
+try{sessionStorage.setItem('wg_user',username.value.trim()||'Guest')}catch(x){}location.href='index.html'};
 const c=document.getElementById('rain'),x=c.getContext('2d');let w,h,cols,y;
 function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;cols=Math.floor(w/20);y=Array.from({length:cols},()=>Math.random()*h)}rs();addEventListener('resize',rs);
 (function d(){x.fillStyle='rgba(20,20,19,.12)';x.fillRect(0,0,w,h);x.fillStyle='#ff642d';x.font='13px JetBrains Mono, monospace';

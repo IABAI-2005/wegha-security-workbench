@@ -981,7 +981,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   // VIEW 7: TEAM WORKSPACE
   // ========================================================================
-  const TEAM_STORAGE_KEY = "wegha_team_v3";
+  const TEAM_STORAGE_KEY = "wegha_team_v4";
   function loadTeam() {
     try {
       const saved = localStorage.getItem(TEAM_STORAGE_KEY);
