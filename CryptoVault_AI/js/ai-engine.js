@@ -4,6 +4,7 @@
    ========================================================================== */
 
 const CryptoAI = (() => {
+  const GEMINI_MODEL = "gemini-3.5-flash-lite";
   // Standard English letter frequencies (%)
   const ENG_FREQ = {
     A: 8.167, B: 1.492, C: 2.782, D: 4.253, E: 12.702, F: 2.228, G: 2.015,
@@ -422,15 +423,16 @@ const CryptoAI = (() => {
   async function askTutor(question, apiKey = "") {
     const q = (question || "").trim();
     if (!q) return { answer: "Ask me anything about Classical Ciphers, DES, AES, RSA, Hashing, or Exam Formulas!" };
+    let liveError = "";
 
     // Optional Live Gemini API call if user entered an API key
     if (apiKey && apiKey.trim().length > 15) {
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey.trim())}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey.trim() },
             body: JSON.stringify({
               contents: [{
                 parts: [{ text: `You are CryptoVault AI Tutor for a Delta University Computer Security & Cryptography course. Answer concisely and clearly:\n\n${q}` }]
@@ -439,10 +441,12 @@ const CryptoAI = (() => {
           }
         );
         const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `Gemini request failed (${res.status})`);
         const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (txt) return { answer: txt, source: "Live Gemini API" };
+        liveError = "Gemini returned no text response.";
       } catch (err) {
-        // Gracefully fallback to offline engine
+        liveError = err?.message || "Gemini request failed.";
       }
     }
 
@@ -455,11 +459,12 @@ const CryptoAI = (() => {
       if (sc > bestScore) { bestScore = sc; best = item; }
     }
     if (best && bestScore > 0) {
-      return { answer: best.answer, source: "Built-in Course AI Engine" };
+      return { answer: best.answer, source: "Built-in Course AI Engine", liveError };
     }
     return {
       answer: "I can explain any topic from your course! Try asking about:\n• **Confusion vs Diffusion**\n• **Feistel vs Non-Feistel**\n• **Why K=13 is invalid in Multiplicative Cipher**\n• **DES 16 Rounds & S-Box Lookup**\n• **Double DES Meet-in-the-Middle & 3DES**\n• **Playfair, Hill, Vigenère & Kasiski Method**\n• **AES, RSA, SHA-256 & Steganography**",
-      source: "Built-in Course AI Engine"
+      source: "Built-in Course AI Engine",
+      liveError
     };
   }
 

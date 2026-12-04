@@ -932,9 +932,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (customQ === null) inp.value = "";
     appendChat("user", esc(q));
     const apiKey = $("aiGeminiKey").value;
-    if (apiKey.trim().length > 15) $("aiTutorModeTag").textContent = "Live Gemini API";
+    if (apiKey.trim().length > 15) $("aiTutorModeTag").textContent = "Connecting Gemini…";
     const resp = await CryptoAI.askTutor(q, apiKey);
-    appendChat("ai", formatMdLite(resp.answer), resp.source);
+    $("aiTutorModeTag").textContent = resp.source === "Live Gemini API"
+      ? "Live Gemini API"
+      : resp.liveError ? "Offline fallback" : "Offline KB Ready";
+    const errorNote = resp.liveError
+      ? `<br/><small style="color:var(--rose);">Live Gemini unavailable: ${esc(resp.liveError)}</small>`
+      : "";
+    appendChat("ai", formatMdLite(resp.answer) + errorNote, resp.source);
   }
   $("aiChatSendBtn").addEventListener("click", () => sendChat());
   $("aiChatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
