@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function showToast(msg) {
     const t = $("toast");
     t.textContent = msg;
+    t.classList.toggle("toast-error", /(^|\s)(✕|error|failed|invalid|must|wrong)/i.test(msg));
     t.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);

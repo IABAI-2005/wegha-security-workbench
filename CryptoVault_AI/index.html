@@ -10,6 +10,18 @@
 </head>
 <body>
 
+  <!-- One-shot product boot sequence -->
+  <div class="boot-overlay" id="bootOverlay" aria-hidden="true">
+    <div class="boot-grid"></div>
+    <div class="boot-panel">
+      <div class="boot-mark"><span>W</span></div>
+      <div class="boot-kicker">WEGHA SECURITY WORKBENCH</div>
+      <h1>Initializing secure workspace<span class="boot-caret">_</span></h1>
+      <div class="boot-progress"><span></span></div>
+      <div class="boot-log" id="bootLog">Loading cipher modules…</div>
+    </div>
+  </div>
+
   <!-- Mobile Topbar -->
   <header class="mobile-bar">
     <div class="brand-logo">
@@ -108,6 +120,13 @@
             <button class="btn btn-primary" data-jump="ai-lab">✦ Launch AI Cryptanalyst</button>
             <button class="btn btn-outline" data-jump="analytics">▥ Open Analytics</button>
             <button class="btn btn-gold" data-jump="testing">✓ Run 24 Lecture Tests</button>
+          </div>
+        </div>
+
+        <div class="cipher-flow" aria-label="Secure cryptography pipeline">
+          <div class="cipher-flow-label"><span class="live-status"><i></i> Live pipeline</span><span>Local-first cryptography workflow</span></div>
+          <div class="cipher-flow-track">
+            <span class="cipher-token token-plain"><b>01</b> PLAINTEXT</span><span class="cipher-arrow">→</span><span class="cipher-token token-engine"><b>02</b> AI / CIPHER ENGINE</span><span class="cipher-arrow">→</span><span class="cipher-token token-secure"><b>03</b> ENCRYPTED OUTPUT</span>
           </div>
         </div>
 
@@ -865,7 +884,7 @@
         </div>
 
         <div class="ai-status-strip" aria-label="AI engine status">
-          <div class="ai-status-main"><span class="ai-orb">✦</span><div><span class="section-kicker">AI command center</span><strong>Offline-first cryptanalysis engine</strong><span>Statistical classification, auto-cracking, key auditing, and course tutor are ready in this browser.</span></div></div>
+          <div class="ai-status-main"><div class="ai-neural-scanner" aria-hidden="true"><span class="scanner-ring ring-one"></span><span class="scanner-ring ring-two"></span><span class="scanner-sweep"></span><span class="ai-orb">✦</span></div><div><span class="section-kicker">AI command center</span><strong>Offline-first cryptanalysis engine</strong><span>Statistical classification, auto-cracking, key auditing, and course tutor are ready in this browser.</span></div></div>
           <div class="ai-status-metrics"><div><span>Engine</span><strong class="signal-success" id="aiEngineStatus">READY</strong></div><div><span>Confidence</span><strong id="aiConfidenceStatus">92%</strong></div><div><span>Last run</span><strong id="aiLastRun">—</strong></div></div>
         </div>
 
@@ -1053,7 +1072,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts (Regular script tags — 100% file:// compatible, zero CORS issues!) -->
   <script src="js/classical.js"></script>
@@ -1061,6 +1080,7 @@
   <script src="js/ai-engine.js"></script>
   <script src="js/tests.js"></script>
   <script src="js/team.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/app.js"></script>
   <script src="js/shell.js"></script>
