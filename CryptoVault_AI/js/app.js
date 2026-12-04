@@ -842,6 +842,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const res = CryptoAI.classifyCipher($("aiCipherInput").value);
     const out = $("aiClassifyOut");
     if (res.error) { out.innerHTML = `<div class="output-box error">⚠ ${esc(res.error)}</div>`; return; }
+    window.WegHAAnalytics?.recordAiRun(res.predictions?.[0]?.prob || 92);
     const f = res.features;
     out.innerHTML = `
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
@@ -866,6 +867,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const res = CryptoAI.autoCrack($("aiCipherInput").value, "auto");
     const out = $("aiCrackOut");
     if (res.error) { out.innerHTML = `<div class="output-box error">⚠ ${esc(res.error)}</div>`; return; }
+    window.WegHAAnalytics?.recordAiRun(res.topCandidates?.[0]?.confidence || 92);
     out.innerHTML = `
       <div style="font-size:0.84rem;font-weight:700;color:var(--emerald);margin-bottom:6px;">
         ⚡ AI Auto-Cracker Results (Tested ${res.testedKeys} Keys across Caesar, Additive, Affine &amp; Vigenère):
@@ -888,6 +890,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Security Auditor
   function runAIAudit() {
     const res = CryptoAI.auditSecurity($("aiKeyAuditInput").value, $("aiScenario").value);
+    window.WegHAAnalytics?.recordAiRun(res.score || 92);
     const gradeColor = res.score >= 70 ? "tag-emerald" : res.score >= 45 ? "tag-gold" : "tag-rose";
     $("aiAuditOut").innerHTML = `
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -977,7 +980,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   // VIEW 7: TEAM WORKSPACE
   // ========================================================================
-  const TEAM_STORAGE_KEY = "wegha_team_v1";
+  const TEAM_STORAGE_KEY = "wegha_team_v2";
   function loadTeam() {
     try {
       const saved = localStorage.getItem(TEAM_STORAGE_KEY);

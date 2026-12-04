@@ -18,66 +18,66 @@ const PROJECT_METADATA = {
 const DEFAULT_TEAM_MEMBERS = [
   {
     slot: "01",
-    name: "Team Member 1",
-    studentId: "ID: 2026-0001",
-    role: "Team Lead & System Architecture",
-    bio: "Led overall platform architecture, module integration, cipher taxonomy navigation, and final verification.",
+    name: "Fares Ahmed Adel",
+    studentId: "4241131",
+    role: "Classical Cipher Engineering",
+    bio: "Develops and validates the substitution and transposition learning labs.",
     tags: ["Architecture", "Integration", "Lead"]
   },
   {
     slot: "02",
-    name: "Team Member 2",
-    studentId: "ID: 2026-0002",
-    role: "Classical Substitution Engineer",
-    bio: "Implemented Caesar, Additive, Multiplicative, Affine, and mod-26 mathematical verification tables.",
+    name: "Mohamed Mahmoud Abdelmalk Elgawiesh",
+    studentId: "424117",
+    role: "Cryptography Labs",
+    bio: "Supports the study-guide examples and the interactive algorithm demonstrations.",
     tags: ["Caesar", "Affine", "Mod-26"]
   },
   {
     slot: "03",
-    name: "Team Member 3",
-    studentId: "ID: 2026-0003",
-    role: "Polygraphic & Polyalphabetic Lead",
-    bio: "Built Playfair 5×5 matrix engine, Hill 2×2/3×3 modular inversion, Vigenère, Autokey, OTP, and Kasiski.",
+    name: "هيثم حامد",
+    studentId: "4231552",
+    role: "Modern Cryptography",
+    bio: "Contributes to AES, RSA, hashing, and the modern-cryptography visual explanations.",
     tags: ["Playfair", "Hill", "Kasiski"]
   },
   {
     slot: "04",
-    name: "Team Member 4",
-    studentId: "ID: 2026-0004",
-    role: "Transposition & Rotor Specialist",
-    bio: "Developed all 6 Transposition ciphers (Rail Fence, Row, Block, Columnar, Double) and Enigma 3-Rotor simulator.",
+    name: "محمد اشرف فؤاد",
+    studentId: "4241545",
+    role: "Verification & Testing",
+    bio: "Reviews lecture vectors, negative cases, and the automated verification suite.",
     tags: ["Transposition", "Enigma", "Rotors"]
   },
   {
     slot: "05",
-    name: "Team Member 5",
-    studentId: "ID: 2026-0005",
-    role: "DES & Block Components Engineer",
-    bio: "Implemented FIPS 46-3 DES 16-round Feistel network, Double/Triple DES, S-Box, P-Box, and bitwise labs.",
+    name: "محمد رفعت خفاجي",
+    studentId: "4241627",
+    role: "Security Operations",
+    bio: "Supports threat-analysis workflows, system checks, and security-readiness reporting.",
     tags: ["DES", "3DES", "S-Box / P-Box"]
   },
   {
     slot: "06",
-    name: "Team Member 6",
-    studentId: "ID: 2026-0006",
-    role: "AES, RSA & Hashing Engineer",
-    bio: "Engineered pure-JS AES-128/256, BigInt RSA asymmetric cryptography, SHA-256/512/1, and Avalanche analyzer.",
-    tags: ["AES-256", "RSA", "SHA-256"]
+    name: "غير محدد",
+    studentId: "—",
+    role: "Additional member slot",
+    bio: "No eighth member details were supplied yet. This slot remains ready to be assigned.",
+    tags: ["Open slot"]
   },
   {
     slot: "07",
-    name: "Team Member 7",
-    studentId: "ID: 2026-0007",
-    role: "AI Cryptanalyst & Security Lead",
-    bio: "Designed statistical AI Cipher Classifier, Automated Cryptanalyst cracker, Security Auditor, and AI Tutor.",
-    tags: ["AI / ML", "Auto-Crack", "Tutor"]
+    name: "Ismail Ahmed Bacher",
+    studentId: "4241627",
+    role: "Team Lead & System Architecture",
+    bio: "Leads the platform architecture, module integration, and final security-workbench verification.",
+    tags: ["AES-256", "RSA", "SHA-256"]
   },
   {
     slot: "08",
-    name: "Team Member 8",
-    studentId: "ID: 2026-0008",
-    role: "Steganography, Testing & UI/UX",
-    bio: "Built LSB Image & Zero-Width Steganography studio, 24-case Automated Test Suite, and cyberpunk UI design.",
-    tags: ["Steganography", "Testing", "UI/UX"]
+    name: "Mahmoud Mohamed Elshafey",
+    studentId: "4241396",
+    role: "UI/UX & Product Design",
+    bio: "Owns the interface system, responsive layouts, visual hierarchy, and the light/dark experience.",
+    tags: ["UI/UX", "Responsive", "Design"]
   }
 ];

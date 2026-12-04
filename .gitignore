@@ -1,4 +1,5 @@
 node_modules/
+.aeo/
 .env
 .env.*
 data/operations.json
