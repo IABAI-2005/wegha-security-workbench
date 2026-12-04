@@ -9,7 +9,8 @@ WEGHA is a browser-based cryptography workbench that combines a modern dark inte
 - **Hashing and MACs:** SHA-256, SHA-512, and HMAC-SHA256.
 - **AI-assisted learning tools:** cipher classification, cryptanalysis, key-strength auditing, and an interactive tutor.
 - **Live demonstrations:** operation history, algorithm details, visualizations, and a 24-case automated test suite.
-- **Team Workspace:** edit the team list, add each member's full name, ID, role/contribution, and a photo. Team data is saved locally in the browser.
+- **Team Workspace:** seven English-named member profiles with supplied IDs and photos, plus local editing for role/contribution updates.
+- **Motion system:** lightweight boot reveal, AI scanner, analytics telemetry, page choreography, responsive rail navigation, and reduced-motion support.
 - **Connected backend:** the frontend calls the Node API for health, algorithms, crypto operations, hashes, analysis, tests, and key generation.
 
 ## Quick start

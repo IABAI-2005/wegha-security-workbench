@@ -1,8 +1,6 @@
 /* ==========================================================================
-   CryptoVault AI — Project Team Roster (8 Members)
-   EDIT HERE: Replace the 8 placeholder entries below with your real names,
-   student IDs, roles, and contributions whenever you are ready!
-   You can also click "Quick-Edit Team" inside the Team Page in the browser.
+   CryptoVault AI — Project Team Roster (7 Members)
+   Source: TEAM.docx supplied with the project.
    ========================================================================== */
 
 const PROJECT_METADATA = {
@@ -18,66 +16,65 @@ const PROJECT_METADATA = {
 const DEFAULT_TEAM_MEMBERS = [
   {
     slot: "01",
-    name: "Fares Ahmed Adel",
-    studentId: "4241131",
+    name: "Mohamed Ashraf Fouad",
+    studentId: "4241545",
     role: "Classical Cipher Engineering",
     bio: "Develops and validates the substitution and transposition learning labs.",
-    tags: ["Architecture", "Integration", "Lead"]
+    photo: "assets/team/mohamed-ashraf-fouad.png",
+    tags: ["Classical", "Transposition", "Testing"]
   },
   {
     slot: "02",
-    name: "Mohamed Mahmoud Abdelmalk Elgawiesh",
-    studentId: "424117",
+    name: "Fares Ahmed Adel",
+    studentId: "4241131",
     role: "Cryptography Labs",
-    bio: "Supports the study-guide examples and the interactive algorithm demonstrations.",
+    bio: "Supports the study-guide examples and interactive algorithm demonstrations.",
+    photo: "assets/team/fares-ahmed-adel.png",
     tags: ["Caesar", "Affine", "Mod-26"]
   },
   {
     slot: "03",
-    name: "هيثم حامد",
-    studentId: "4231552",
+    name: "Mohamed Mahmoud Abdelkhaleq",
+    studentId: "4241177",
     role: "Modern Cryptography",
-    bio: "Contributes to AES, RSA, hashing, and the modern-cryptography visual explanations.",
+    bio: "Contributes to AES, RSA, hashing, and the modern cryptography visual explanations.",
+    photo: "assets/team/mohamed-mahmoud-abdelkhaleq.png",
     tags: ["Playfair", "Hill", "Kasiski"]
   },
   {
     slot: "04",
-    name: "محمد اشرف فؤاد",
-    studentId: "4241545",
+    name: "Mohamed Refaat Khafagy",
+    studentId: "4241567",
     role: "Verification & Testing",
     bio: "Reviews lecture vectors, negative cases, and the automated verification suite.",
+    photo: "assets/team/mohamed-refaat-khafagy.jpeg",
     tags: ["Transposition", "Enigma", "Rotors"]
   },
   {
     slot: "05",
-    name: "محمد رفعت خفاجي",
-    studentId: "4241627",
+    name: "Haitham Hamed",
+    studentId: "4231522",
     role: "Security Operations",
     bio: "Supports threat-analysis workflows, system checks, and security-readiness reporting.",
+    photo: "assets/team/haitham-hamed.png",
     tags: ["DES", "3DES", "S-Box / P-Box"]
   },
   {
     slot: "06",
-    name: "غير محدد",
-    studentId: "—",
-    role: "Additional member slot",
-    bio: "No eighth member details were supplied yet. This slot remains ready to be assigned.",
-    tags: ["Open slot"]
+    name: "Ismail Ahmed Becher",
+    studentId: "4241627",
+    role: "Team Lead & System Architecture",
+    bio: "Leads platform architecture, module integration, and final security-workbench verification.",
+    photo: "assets/team/ismail-ahmed-becher.jpeg",
+    tags: ["Architecture", "Integration", "Lead"]
   },
   {
     slot: "07",
-    name: "Ismail Ahmed Bacher",
-    studentId: "4241627",
-    role: "Team Lead & System Architecture",
-    bio: "Leads the platform architecture, module integration, and final security-workbench verification.",
-    tags: ["AES-256", "RSA", "SHA-256"]
-  },
-  {
-    slot: "08",
     name: "Mahmoud Mohamed Elshafey",
-    studentId: "4241396",
+    studentId: "4241392",
     role: "UI/UX & Product Design",
     bio: "Owns the interface system, responsive layouts, visual hierarchy, and the light/dark experience.",
+    photo: "assets/team/mahmoud-mohamed-elshafey.jpeg",
     tags: ["UI/UX", "Responsive", "Design"]
   }
 ];

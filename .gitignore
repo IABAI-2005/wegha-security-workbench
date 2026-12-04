@@ -1,5 +1,8 @@
 node_modules/
 .aeo/
+TEAM.docx
+team-media/
+team-rendered/
 .env
 .env.*
 data/operations.json

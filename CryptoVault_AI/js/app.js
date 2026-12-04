@@ -1,7 +1,7 @@
 /* ==========================================================================
    CryptoVault AI — Main Application Controller
    Connects all 7 Views, Interactive Labs, Visualizations, AI Engine,
-   24-Case Automated Test Suite, and 8-Member Team Roster.
+   24-Case Automated Test Suite, and 7-Member Team Roster.
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -981,13 +981,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   // VIEW 7: TEAM WORKSPACE
   // ========================================================================
-  const TEAM_STORAGE_KEY = "wegha_team_v2";
+  const TEAM_STORAGE_KEY = "wegha_team_v3";
   function loadTeam() {
     try {
       const saved = localStorage.getItem(TEAM_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === 8) return parsed;
+        if (Array.isArray(parsed) && parsed.length === 7) return parsed;
       }
     } catch {}
     return DEFAULT_TEAM_MEMBERS.map(m => ({ ...m, tags: [...m.tags] }));
@@ -1058,7 +1058,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(teamMembers)); } catch {}
     renderTeamCards();
     $("teamEditorPanel").style.display = "none";
-    showToast("✓ Saved all 8 team members!");
+    showToast("✓ Saved all 7 team members!");
   });
 
   $("teamResetEditsBtn").addEventListener("click", () => {
