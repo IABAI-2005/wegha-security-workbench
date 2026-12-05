@@ -4,6 +4,7 @@
    ========================================================================== */
 
 const CryptoAI = (() => {
+  const GEMINI_MODEL = "gemini-3.5-flash-lite";
   // Standard English letter frequencies (%)
   const ENG_FREQ = {
     A: 8.167, B: 1.492, C: 2.782, D: 4.253, E: 12.702, F: 2.228, G: 2.015,
@@ -422,8 +423,6 @@ const CryptoAI = (() => {
   // ------------------------------------------------------------------------
   // 4b. LIVE BACKEND AI BRIDGE (server-side provider, never exposes the key)
   // ------------------------------------------------------------------------
-  // In the browser this stays relative (same origin). Outside a browser (tests,
-  // Node) fall back to the local backend so the engine still resolves cleanly.
   const AI_ORIGIN = (typeof location !== "undefined" && location.origin) ? "" : "http://127.0.0.1:8000";
   const AI_API = `${AI_ORIGIN}/api/v1/ai`;
 
