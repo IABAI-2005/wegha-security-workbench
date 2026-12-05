@@ -2,23 +2,32 @@
 
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const ai = require('./lib/ai');
 
+const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8000);
 const HOST = process.env.HOST || '127.0.0.1';
-const ROOT = __dirname;
 const APP_ROOT = path.join(ROOT, 'CryptoVault_AI');
-const DATA_DIR = path.join(ROOT, 'data');
+// On serverless platforms the deployment bundle is read-only: keep the
+// operations log in a writable temporary directory instead of the bundle.
+const IS_SERVERLESS = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_SERVERLESS ? path.join(os.tmpdir(), 'wegha-data') : path.join(ROOT, 'data');
 const HISTORY_FILE = path.join(DATA_DIR, 'operations.json');
 const MAX_BODY_BYTES = 1_000_000;
 const AI_RATE_LIMIT = Number(process.env.AI_RATE_LIMIT || 20);
 const AI_RATE_WINDOW_MS = Number(process.env.AI_RATE_WINDOW_MS || 60_000);
 const CORS_ORIGIN = (process.env.CORS_ORIGIN || '').trim();
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
-if (!fs.existsSync(HISTORY_FILE)) fs.writeFileSync(HISTORY_FILE, '[]', 'utf8');
+// History is best-effort: never let log storage break request handling.
+try {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (!fs.existsSync(HISTORY_FILE)) fs.writeFileSync(HISTORY_FILE, '[]', 'utf8');
+} catch {
+  // Read-only or unwritable filesystem — history falls back to in-memory [].
+}
 
 // ---------------------------------------------------------------------------
 // Response helpers and security headers
@@ -88,9 +97,13 @@ function readHistory() {
 }
 
 function writeHistory(items) {
-  const temp = `${HISTORY_FILE}.tmp`;
-  fs.writeFileSync(temp, JSON.stringify(items.slice(-100), null, 2), 'utf8');
-  fs.renameSync(temp, HISTORY_FILE);
+  try {
+    const temp = `${HISTORY_FILE}.tmp`;
+    fs.writeFileSync(temp, JSON.stringify(items.slice(-100), null, 2), 'utf8');
+    fs.renameSync(temp, HISTORY_FILE);
+  } catch {
+    // Read-only filesystem (serverless): drop the entry, keep serving.
+  }
 }
 
 function audit(entry) {
@@ -965,4 +978,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { route, analyzeCipher };
+// Serverless platforms (Vercel root entrypoint) expect the request handler
+// itself as the module export; local runs go through the block above.
+module.exports = route;

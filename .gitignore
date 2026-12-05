@@ -13,3 +13,5 @@ WEGHA_UI_Prototype.html
 .vscode/
 .idea/
 Thumbs.db
+.vercel
+public/
