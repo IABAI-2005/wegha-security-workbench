@@ -2,10 +2,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 :root{--bg-deep:#071321;--bg-main:#091827;--bg-card:#10263a;--bg-card-hover:#123047;--bg-input:#071827;--border:#1d3a52;--border-gold:#31536c;--border-strong:#28728a;
 --cyan:#27d7e8;--cyan-dim:rgba(39,215,232,.13);--gold:#f6c66a;--gold-dim:rgba(246,198,106,.13);--emerald:#41e0b2;--emerald-dim:rgba(65,224,178,.14);--rose:#ff687c;--rose-dim:rgba(255,104,124,.14);--violet:#a984ff;--violet-dim:rgba(169,132,255,.14);
---text-primary:#efede8;--text-secondary:#a09c94;--text-muted:#77736c;--ac:#e4531d;--font-sans:'Plus Jakarta Sans','Segoe UI',system-ui,'Cairo',sans-serif;--shadow-glow:none;--shadow-gold:none;color-scheme:dark}
+--text-primary:#efede8;--text-secondary:#a09c94;--text-muted:#8f8b83;--ac:#cf4612;--font-sans:'Plus Jakarta Sans','Segoe UI',system-ui,'Cairo',sans-serif;--shadow-glow:none;--shadow-gold:none;color-scheme:dark}
 [data-theme=light]{--bg-deep:#f3f0ec;--bg-main:#faf8f5;--bg-card:#fff;--bg-card-hover:#f7f4f0;--bg-input:#f4f1ed;--border:#ded7cf;--border-gold:#ded7cf;--border-strong:#e9b9a2;
---cyan:#c9460f;--cyan-dim:rgba(201,70,15,.1);--gold:#9a6416;--gold-dim:rgba(154,100,22,.1);--emerald:#23805a;--emerald-dim:rgba(35,128,90,.1);--rose:#c4402e;--rose-dim:rgba(196,64,46,.1);--violet:#8a5a3f;--violet-dim:rgba(138,90,63,.1);
---text-primary:#211f1c;--text-secondary:#5f5a53;--text-muted:#8a847c;color-scheme:light}
+--cyan:#b83f0d;--cyan-dim:rgba(184,63,13,.1);--gold:#9a6416;--gold-dim:rgba(154,100,22,.1);--emerald:#1e7351;--emerald-dim:rgba(30,115,81,.1);--rose:#c4402e;--rose-dim:rgba(196,64,46,.1);--violet:#8a5a3f;--violet-dim:rgba(138,90,63,.1);
+--text-primary:#211f1c;--text-secondary:#5f5a53;--text-muted:#6f6a63;color-scheme:light}
 body{background:var(--bg-deep);background-image:radial-gradient(circle at 80% -20%,#123b55 0,transparent 35%);font-family:var(--font-sans)}
 ::-webkit-scrollbar-track{background:var(--bg-deep)}::-webkit-scrollbar-thumb{background:var(--border)}
 .sidebar{background:var(--bg-main);backdrop-filter:none}
@@ -135,3 +135,21 @@ body:after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 [data-theme=light] .boot-overlay{background:var(--bg-deep)}[data-theme=light] .boot-panel{background:rgba(255,253,250,.94)}[data-theme=light] .boot-grid{opacity:.25}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.boot-overlay{display:none!important}.btn-ripple{display:none}}
 @media (max-width:600px){.cipher-flow-label{align-items:flex-start;flex-direction:column}.cipher-flow-track{justify-content:flex-start;gap:6px}.cipher-token{font-size:.6rem}.cipher-arrow{font-size:.9rem}.boot-panel{padding:24px 20px}}
+
+/* Hybrid AI surface + accessibility helpers */
+.skip-link{position:fixed;top:10px;left:10px;z-index:300;padding:10px 14px;border-radius:10px;background:var(--ac);color:#fff;font:600 .82rem var(--font-sans);text-decoration:none;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:none}
+main:focus,.page-title:focus{outline:none}
+.ai-sample-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.ai-hint{font-size:.72rem;color:var(--text-muted);margin-top:6px;line-height:1.5}
+.ai-deep-out:not(:empty){margin-top:14px}
+.ai-deep-out .output-box{max-height:340px;overflow:auto}
+.ai-analysis-text{font-size:.84rem;line-height:1.6;color:var(--text-primary)}
+.ai-loading{color:var(--gold)}
+.ai-typing{color:var(--text-muted);font-family:var(--font-mono);font-size:.78rem}
+.ai-typing:after{content:'▍';animation:caretBlink .9s steps(1) infinite;color:var(--cyan)}
+.ai-error-note{margin-top:6px;font-size:.72rem;color:var(--gold);font-family:var(--font-mono);line-height:1.45}
+.ai-connection{font-size:.75rem;color:var(--text-secondary);line-height:1.5;margin:0}
+.ai-connection[data-mode=live]{color:var(--emerald)}
+.chat-msg{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.skip-link{transition:none}}

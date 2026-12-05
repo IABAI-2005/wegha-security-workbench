@@ -8,12 +8,21 @@
   var role=/^(admin|ismail|ismail ahmed becher)$/i.test(U.trim())?'admin':'member';
   document.body.dataset.role=role;
   var f=document.querySelector('.sidebar-footer');
-  f.insertAdjacentHTML('afterbegin','<div class="usr"><i>'+U.slice(0,2).toUpperCase()+'</i><b>'+U.replace(/[<>&]/g,'')+'</b><span class="role-chip">'+(role==='admin'?'ADMIN':'MEMBER')+'</span><button id="cvTheme" type="button"></button><button id="cvOut" type="button">Log out</button></div>');
+  var host=f||document.querySelector('.sidebar');
+  if(host){
+    host.insertAdjacentHTML('afterbegin','<div class="usr"><i>'+U.slice(0,2).toUpperCase()+'</i><b>'+U.replace(/[<>&]/g,'')+'</b><span class="role-chip">'+(role==='admin'?'ADMIN':'MEMBER')+'</span><button id="cvTheme" type="button"></button><button id="cvOut" type="button">Log out</button></div>');
+  }
   var teamEdit=document.getElementById('teamEditToggleBtn');
   if(teamEdit&&role!=='admin'){teamEdit.disabled=true;teamEdit.setAttribute('aria-disabled','true')}
-  var tb=document.getElementById('cvTheme'),lab=function(){tb.textContent=root.dataset.theme==='light'?'Dark':'Light'};lab();
-  tb.onclick=function(){sv(root.dataset.theme==='light'?'dark':'light');lab()};
-  document.getElementById('cvOut').onclick=function(){try{sessionStorage.removeItem('wg_user')}catch(e){}location.href='login.html'};
+  var tb=document.getElementById('cvTheme');
+  if(tb){var lab=function(){tb.textContent=root.dataset.theme==='light'?'Dark':'Light'};lab();
+    tb.onclick=function(){sv(root.dataset.theme==='light'?'dark':'light');lab()};}
+  var out=document.getElementById('cvOut');
+  if(out)out.onclick=function(){try{sessionStorage.removeItem('wg_user')}catch(e){}location.href='login.html'};
   var bs=document.getElementById('backendStatus');
-  if(bs) fetch('/api/v1/health').then(function(r){return r.json()}).then(function(d){if(d.ok){bs.textContent='Backend connected • Offline engine ready';bs.style.color='var(--emerald)'}}).catch(function(){bs.textContent='Offline engine ready • Backend unavailable'});
+  if(bs) fetch('/api/v1/health').then(function(r){return r.json()}).then(function(d){
+    if(!d.ok) throw new Error('offline');
+    if(d.ai&&d.ai.configured){bs.textContent='Backend connected • AI live ('+(d.ai.provider||'provider')+')';bs.style.color='var(--emerald)'}
+    else{bs.textContent='Backend connected • Local engine';bs.style.color='var(--emerald)'}
+  }).catch(function(){bs.textContent='Local engine • Backend unavailable';bs.style.color='var(--gold)'});
 })();

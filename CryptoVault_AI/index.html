@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WEGHA is a cryptography workbench for classical and modern ciphers, hashing, RSA/AES, automated verification, and hybrid AI cryptanalysis with a live server-side tutor." />
   <title>WEGHA — Security Workbench</title>
   <link rel="stylesheet" href="css/style.css?v=568f781" />
   <link rel="stylesheet" href="css/theme.css?v=568f781" />
   <script>try{var t=localStorage.getItem("cv_theme");if(t)document.documentElement.dataset.theme=t;if(!sessionStorage.getItem("wg_user"))location.replace("login.html")}catch(e){}</script>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
 
   <!-- One-shot product boot sequence -->
   <div class="boot-overlay" id="bootOverlay" aria-hidden="true">
@@ -101,7 +103,7 @@
     </aside>
 
     <!-- Main Workspace -->
-    <main class="main-content">
+    <main class="main-content" id="mainContent" tabindex="-1">
 
       <!-- ================================================================
            VIEW 1: OVERVIEW & CIPHER TAXONOMY
@@ -113,7 +115,7 @@
             <h1 class="page-title">WEGHA — Unified Security Workbench</h1>
             <p class="page-desc">
               A comfortable academic and practical workspace for Classical Substitution, Transposition, Rotor Machine,
-              Steganography, Modern Block Component, DES/2DES/3DES, AES-128/256, RSA, SHA Hashing, and Client-Side AI Cryptanalysis engine.
+              Steganography, Modern Block Component, DES/2DES/3DES, AES-128/256, RSA, SHA Hashing, and a hybrid AI cryptanalysis engine (local statistics + live LLM through the backend).
             </p>
           </div>
           <div class="btn-group">
@@ -257,7 +259,7 @@
           <div class="analytics-snapshot-grid">
             <div class="signal-card"><span class="signal-label">Crypto modules</span><strong>24+</strong><span class="signal-note">Classical, modern &amp; hashing</span></div>
             <div class="signal-card"><span class="signal-label">Verification coverage</span><strong class="signal-success">100%</strong><span class="signal-note">Lecture vectors mapped</span></div>
-            <div class="signal-card"><span class="signal-label">AI readiness</span><strong class="signal-ai">READY</strong><span class="signal-note">Offline engine online</span></div>
+            <div class="signal-card"><span class="signal-label">AI readiness</span><strong class="signal-ai" id="overviewAiState">CHECKING</strong><span class="signal-note" id="overviewAiNote">Local engine ready</span></div>
             <div class="signal-card"><span class="signal-label">Team workspace</span><strong>7</strong><span class="signal-note">Profiles configured</span></div>
           </div>
         </div>
@@ -283,13 +285,13 @@
         <div class="grid-4 analytics-kpis">
           <div class="kpi-card analytics-kpi"><div class="kpi-icon cyan">◈</div><div class="kpi-val" id="analyticsModules">24+</div><div class="kpi-label">Interactive modules</div><span class="trend up">+4 this release</span></div>
           <div class="kpi-card analytics-kpi"><div class="kpi-icon gold">✓</div><div class="kpi-val" id="analyticsCoverage">100%</div><div class="kpi-label">Verification coverage</div><span class="trend up">24 test vectors ready</span></div>
-          <div class="kpi-card analytics-kpi"><div class="kpi-icon emerald">✦</div><div class="kpi-val" id="analyticsAiRuns">12</div><div class="kpi-label">AI analyses this session</div><span class="trend live">● live session</span></div>
+          <div class="kpi-card analytics-kpi"><div class="kpi-icon emerald">✦</div><div class="kpi-val" id="analyticsAiRuns">0</div><div class="kpi-label">AI analyses this session</div><span class="trend live">● live session</span></div>
           <div class="kpi-card analytics-kpi"><div class="kpi-icon violet">◎</div><div class="kpi-val" id="analyticsTeam">7</div><div class="kpi-label">Workspace profiles</div><span class="trend neutral">team roster synced</span></div>
         </div>
 
         <div class="analytics-layout">
           <div class="card analytics-panel analytics-chart-panel">
-            <div class="card-header"><div><span class="section-kicker">Module activity</span><h2 class="card-title">Operations by security domain</h2></div><span class="tag tag-cyan">Last 7 sessions</span></div>
+            <div class="card-header"><div><span class="section-kicker">Module activity</span><h2 class="card-title">Operations by security domain</h2></div><span class="tag tag-cyan">Illustrative</span></div>
             <div class="bar-chart" id="moduleChart" aria-label="Operations by security domain chart">
               <div class="bar-column"><span class="bar-value">86</span><div class="bar-fill cyan" style="height:86%"></div><span class="bar-label">Classical</span></div>
               <div class="bar-column"><span class="bar-value">72</span><div class="bar-fill gold" style="height:72%"></div><span class="bar-label">Modern</span></div>
@@ -297,14 +299,14 @@
               <div class="bar-column"><span class="bar-value">58</span><div class="bar-fill violet" style="height:58%"></div><span class="bar-label">AI Lab</span></div>
               <div class="bar-column"><span class="bar-value">44</span><div class="bar-fill rose" style="height:44%"></div><span class="bar-label">Testing</span></div>
             </div>
-            <div class="chart-legend"><span><i class="legend-dot cyan"></i> live module usage</span><span>data is local to this browser session</span></div>
+            <div class="chart-legend"><span><i class="legend-dot cyan"></i> illustrative module activity</span><span>demo distribution — not a live measurement</span></div>
           </div>
 
           <div class="card analytics-panel health-panel">
             <div class="card-header"><div><span class="section-kicker">Readiness monitor</span><h2 class="card-title">System health</h2></div><span class="tag tag-emerald" id="analyticsHealthTag">All systems ready</span></div>
             <div class="health-list">
               <div class="health-item"><div class="health-name"><span class="health-dot good"></span><span>Crypto engines</span><strong>100%</strong></div><div class="health-track"><span style="width:100%"></span></div></div>
-              <div class="health-item"><div class="health-name"><span class="health-dot good"></span><span>AI classifier</span><strong id="analyticsAiHealth">92%</strong></div><div class="health-track"><span style="width:92%"></span></div></div>
+              <div class="health-item"><div class="health-name"><span class="health-dot good"></span><span>Last AI score</span><strong id="analyticsAiHealth">—</strong></div><div class="health-track"><span id="analyticsAiHealthBar" style="width:0%"></span></div></div>
               <div class="health-item"><div class="health-name"><span class="health-dot good"></span><span>Verification suite</span><strong>100%</strong></div><div class="health-track"><span style="width:100%"></span></div></div>
               <div class="health-item"><div class="health-name"><span class="health-dot good"></span><span>Local workspace</span><strong>98%</strong></div><div class="health-track"><span style="width:98%"></span></div></div>
             </div>
@@ -316,14 +318,14 @@
           <div class="card analytics-panel">
             <div class="card-header"><div><span class="section-kicker">Recent activity</span><h2 class="card-title">Session signal feed</h2></div><span class="tag tag-gold" id="analyticsUpdatedAt">Updated just now</span></div>
             <div class="signal-feed" id="analyticsFeed">
-              <div class="feed-item"><span class="feed-icon cyan">✦</span><div><strong>AI Cryptanalyst engine</strong><span>Offline classifier initialized with course knowledge base</span></div><time>now</time></div>
+              <div class="feed-item"><span class="feed-icon cyan">✦</span><div><strong>AI Cryptanalyst engine</strong><span id="analyticsAiFeedNote">Local classifier ready; live LLM status is checked on load</span></div><time>now</time></div>
               <div class="feed-item"><span class="feed-icon emerald">✓</span><div><strong>Verification suite</strong><span>24 lecture and standards-based vectors available</span></div><time>ready</time></div>
               <div class="feed-item"><span class="feed-icon gold">◎</span><div><strong>Team workspace</strong><span>Roster loaded with 7 configured profiles</span></div><time>synced</time></div>
             </div>
           </div>
           <div class="card analytics-panel analytics-brief">
             <div class="card-header"><div><span class="section-kicker">AI operations</span><h2 class="card-title">Cryptanalysis posture</h2></div><span class="tag tag-emerald">Ready</span></div>
-            <div class="posture-score"><div class="score-ring"><span>92</span><small>/100</small></div><div><strong>High-confidence engine</strong><p>Classifier, auto-cracker, auditor, and tutor are available offline.</p></div></div>
+            <div class="posture-score"><div class="score-ring"><span id="analyticsPostureScore">—</span><small>/100</small></div><div><strong id="analyticsPostureTitle">Local engine ready</strong><p id="analyticsPostureNote">Classifier, auto-cracker and auditor work offline; the tutor switches to a live provider when one is configured.</p></div></div>
             <div class="posture-actions"><button class="btn btn-primary btn-sm" data-jump="ai-lab">Run analysis</button><button class="btn btn-ghost btn-sm" data-jump="testing">Verify engine</button></div>
           </div>
         </div>
@@ -471,7 +473,7 @@
             <!-- Image LSB Steganography -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🖼 Image LSB Steganography (PNG Pixel Bit Hiding)</h3>
+                <h2 class="card-title">🖼 Image LSB Steganography (PNG Pixel Bit Hiding)</h2>
                 <span class="tag tag-cyan">Real Canvas LSB</span>
               </div>
               <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
@@ -502,7 +504,7 @@
             <!-- Text Zero-Width Steganography -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">📝 Cover-Text Steganography (Zero-Width Unicode)</h3>
+                <h2 class="card-title">📝 Cover-Text Steganography (Zero-Width Unicode)</h2>
                 <span class="tag tag-gold">Message-in-Message</span>
               </div>
               <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:12px;">
@@ -559,7 +561,7 @@
             <!-- P-Box Lab -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🔀 P-Box Permutation Lab (Straight / Expansion / Compression)</h3>
+                <h2 class="card-title">🔀 P-Box Permutation Lab (Straight / Expansion / Compression)</h2>
                 <button class="btn btn-gold btn-sm" id="pboxLectureBtn">⚡ Slide 7 Example</button>
               </div>
               <div class="form-row">
@@ -583,7 +585,7 @@
             <!-- Bitwise Ops Lab -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">⚙ Bitwise Ops: XOR, Circular Shift, Swap &amp; Split</h3>
+                <h2 class="card-title">⚙ Bitwise Ops: XOR, Circular Shift, Swap &amp; Split</h2>
                 <button class="btn btn-gold btn-sm" id="bitOpLectureBtn">⚡ Slide 14 Example</button>
               </div>
               <div class="form-row">
@@ -614,7 +616,7 @@
           <!-- S-Box DES Interactive Lookup Lab -->
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">🧩 DES S-Box 6-to-4 Bit Lookup Visualizer (S1 – S8)</h3>
+              <h2 class="card-title">🧩 DES S-Box 6-to-4 Bit Lookup Visualizer (S1 – S8)</h2>
               <div class="btn-group" style="margin:0;">
                 <button class="btn btn-gold btn-sm" id="sboxEx1Btn">⚡ S1(100011) → 1100</button>
                 <button class="btn btn-gold btn-sm" id="sboxEx8Btn">⚡ S8(000000) → 1101</button>
@@ -825,7 +827,7 @@
         <div id="mod-hashing" class="stack-20" style="display:none;">
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">🔐 Cryptographic Hash Generator (SHA-256 / SHA-512 / SHA-1)</h3>
+              <h2 class="card-title">🔐 Cryptographic Hash Generator (SHA-256 / SHA-512 / SHA-1)</h2>
               <span class="tag tag-emerald">One-Way Digests • Pure JS</span>
             </div>
             <div class="form-group">
@@ -851,7 +853,7 @@
           <!-- Avalanche Effect Comparator -->
           <div class="card card-gold">
             <div class="card-header">
-              <h3 class="card-title">⚡ Avalanche Effect Comparator (1-Character Flip → ~50% Bits Flip)</h3>
+              <h2 class="card-title">⚡ Avalanche Effect Comparator (1-Character Flip → ~50% Bits Flip)</h2>
               <span class="tag tag-gold" id="avalancheBadge">0% Changed</span>
             </div>
             <div class="grid-2">
@@ -875,43 +877,44 @@
       <section class="view-section" id="view-ai-lab">
         <div class="page-header">
           <div>
-            <div class="page-eyebrow">WEGHA Intelligence • Working AI Integration</div>
+            <div class="page-eyebrow">WEGHA Intelligence • Hybrid AI: local statistics + live LLM</div>
             <h1 class="page-title">AI Cryptanalyst, Cipher Classifier &amp; Crypto Tutor</h1>
             <p class="page-desc">
-              Statistical machine-learning feature extractor (Shannon Entropy, Index of Coincidence, Chi-Squared, Kasiski Periodicity), automated cipher cracker, key strength auditor, and AI tutor.
+              Local feature extraction (Shannon entropy, index of coincidence, chi-squared, Kasiski) runs instantly in the browser. Deep reasoning and the tutor are streamed from a server-side AI provider, so the API key never reaches the browser.
             </p>
           </div>
         </div>
 
         <div class="ai-status-strip" aria-label="AI engine status">
-          <div class="ai-status-main"><div class="ai-neural-scanner" aria-hidden="true"><span class="scanner-ring ring-one"></span><span class="scanner-ring ring-two"></span><span class="scanner-sweep"></span><span class="ai-orb">✦</span></div><div><span class="section-kicker">AI command center</span><strong>Offline-first cryptanalysis engine</strong><span>Statistical classification, auto-cracking, key auditing, and course tutor are ready in this browser.</span></div></div>
-          <div class="ai-status-metrics"><div><span>Engine</span><strong class="signal-success" id="aiEngineStatus">READY</strong></div><div><span>Confidence</span><strong id="aiConfidenceStatus">92%</strong></div><div><span>Last run</span><strong id="aiLastRun">—</strong></div></div>
+          <div class="ai-status-main"><div class="ai-neural-scanner" aria-hidden="true"><span class="scanner-ring ring-one"></span><span class="scanner-ring ring-two"></span><span class="scanner-sweep"></span><span class="ai-orb">✦</span></div><div><span class="section-kicker">AI command center</span><strong id="aiEngineTitle">Local engine ready</strong><span id="aiEngineNote">Statistical classification, auto-cracking and key auditing are ready in this browser. Add an API key on the server to enable live LLM reasoning.</span></div></div>
+          <div class="ai-status-metrics"><div><span>Backend</span><strong class="signal-success" id="aiEngineStatus">CHECKING</strong></div><div><span>Model</span><strong id="aiModelName">—</strong></div><div><span>Last score</span><strong id="aiConfidenceStatus">—</strong></div><div><span>Last run</span><strong id="aiLastRun">—</strong></div></div>
         </div>
 
         <div class="grid-2" style="margin-bottom:20px;">
           <!-- Module 1: AI Cipher Classifier & Auto-Cracker -->
           <div class="card card-gold">
             <div class="card-header">
-              <h3 class="card-title">✦ AI Cipher Identifier &amp; Auto-Cracker</h3>
+              <h2 class="card-title">✦ AI Cipher Identifier &amp; Auto-Cracker</h2>
               <span class="tag tag-gold">ML / Statistical AI</span>
             </div>
             <div class="form-group">
-              <label class="form-label">
-                <span>Paste Unknown Ciphertext or Hash</span>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button class="btn btn-ghost btn-sm" id="aiSampleCaesar">Sample Caesar</button>
-                  <button class="btn btn-ghost btn-sm" id="aiSampleVig">Sample Vigenère</button>
-                  <button class="btn btn-ghost btn-sm" id="aiSampleSha">Sample SHA-256</button>
-                </div>
-              </label>
-              <textarea class="form-textarea" id="aiCipherInput" placeholder="Paste ciphertext (e.g., CHEUD, HTRJGT, LXFOPVEFRNHR, or hex hash)...">WKH TXLFN EURZQ IRA MXPSV RYHU WKH ODCB GRJ DWWDFN DW GDZQ</textarea>
+              <label class="form-label" for="aiCipherInput">Paste Unknown Ciphertext or Hash</label>
+              <div class="ai-sample-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="aiSampleCaesar">Sample Caesar</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="aiSampleVig">Sample Vigenère</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="aiSampleSha">Sample SHA-256</button>
+              </div>
+              <textarea class="form-textarea" id="aiCipherInput" aria-describedby="aiClassifyHint" placeholder="Paste ciphertext (e.g., CHEUD, HTRJGT, LXFOPVEFRNHR, or hex hash)...">WKH TXLFN EURZQ IRA MXPSV RYHU WKH ODCB GRJ DWWDFN DW GDZQ</textarea>
+              <div id="aiClassifyHint" class="ai-hint">Local statistics run instantly. “Deep AI Analysis” asks the backend LLM for a second opinion.</div>
             </div>
             <div class="btn-group">
-              <button class="btn btn-primary" id="aiClassifyBtn">🔍 AI Identify Cipher</button>
-              <button class="btn btn-gold" id="aiCrackBtn">⚡ AI Auto-Crack Plaintext</button>
+              <button type="button" class="btn btn-primary" id="aiClassifyBtn">🔍 AI Identify Cipher</button>
+              <button type="button" class="btn btn-gold" id="aiCrackBtn">⚡ AI Auto-Crack Plaintext</button>
+              <button type="button" class="btn btn-outline" id="aiDeepAnalyzeBtn">🧠 Deep AI Analysis</button>
             </div>
-            <div id="aiClassifyOut" style="margin-top:16px;"></div>
-            <div id="aiCrackOut" style="margin-top:14px;"></div>
+            <div id="aiClassifyOut" style="margin-top:16px;" aria-live="polite"></div>
+            <div id="aiCrackOut" style="margin-top:14px;" aria-live="polite"></div>
+            <div id="aiDeepOut" class="ai-deep-out" aria-live="polite"></div>
           </div>
 
           <!-- Module 2 & 3: Security Auditor + AI Tutor -->
@@ -919,12 +922,12 @@
             <!-- Security Auditor -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🛡 AI Key Strength Auditor &amp; Recommender</h3>
+                <h2 class="card-title">🛡 AI Key Strength Auditor &amp; Recommender</h2>
                 <span class="tag tag-emerald">Real-Time Risk AI</span>
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label">Use-Case Scenario</label>
+                  <label class="form-label" for="aiScenario">Use-Case Scenario</label>
                   <select class="form-select" id="aiScenario">
                     <option value="messaging">Secure Messaging / Data Transfer</option>
                     <option value="passwords">User Password Storage</option>
@@ -934,39 +937,36 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Test Your Secret Key / Passphrase</label>
+                  <label class="form-label" for="aiKeyAuditInput">Test Your Secret Key / Passphrase</label>
                   <input type="text" class="form-input" id="aiKeyAuditInput" value="Delta@Crypto2026!" />
                 </div>
               </div>
-              <button class="btn btn-outline btn-sm" id="aiAuditBtn">Run Security Audit</button>
-              <div id="aiAuditOut" style="margin-top:12px;"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="aiAuditBtn">Run Security Audit</button>
+              <div id="aiAuditOut" style="margin-top:12px;" aria-live="polite"></div>
             </div>
 
             <!-- AI Crypto Tutor -->
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🤖 AI Cryptography Tutor (Course-Trained)</h3>
-                <span class="tag tag-cyan" id="aiTutorModeTag">Offline KB Ready</span>
+                <h2 class="card-title">🤖 AI Cryptography Tutor (Live + Course-Trained)</h2>
+                <span class="tag tag-cyan" id="aiTutorModeTag">Checking backend…</span>
               </div>
-              <div class="chat-window" id="aiChatWindow">
+              <div class="chat-window" id="aiChatWindow" role="log" aria-live="polite" aria-label="AI tutor conversation">
                 <div class="chat-msg ai">
                   <strong>WEGHA AI:</strong> Ask me anything from Lectures 2–5 — like <em>"Explain Confusion vs Diffusion"</em>, <em>"Why is K=13 invalid?"</em>, <em>"How does Double DES MITM work?"</em>, or <em>"Explain DES S-box lookup"</em>.
                 </div>
               </div>
               <div class="form-row" style="margin-bottom:8px;">
-                <input type="text" class="form-input" id="aiChatInput" placeholder="Ask a cryptography question..." style="flex:1;" />
-                <button class="btn btn-primary btn-sm" id="aiChatSendBtn">Send ↵</button>
+                <input type="text" class="form-input" id="aiChatInput" aria-label="Ask the AI tutor a cryptography question" placeholder="Ask a cryptography question..." style="flex:1;" maxlength="2000" autocomplete="off" />
+                <button type="button" class="btn btn-primary btn-sm" id="aiChatSendBtn">Send ↵</button>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                <button class="btn btn-ghost btn-sm ai-quick-q">Confusion vs Diffusion</button>
-                <button class="btn btn-ghost btn-sm ai-quick-q">Why is K=13 invalid?</button>
-                <button class="btn btn-ghost btn-sm ai-quick-q">Double DES MITM vs 3DES</button>
-                <button class="btn btn-ghost btn-sm ai-quick-q">Feistel vs Non-Feistel</button>
+                <button type="button" class="btn btn-ghost btn-sm ai-quick-q">Confusion vs Diffusion</button>
+                <button type="button" class="btn btn-ghost btn-sm ai-quick-q">Why is K=13 invalid?</button>
+                <button type="button" class="btn btn-ghost btn-sm ai-quick-q">Double DES MITM vs 3DES</button>
+                <button type="button" class="btn btn-ghost btn-sm ai-quick-q">Feistel vs Non-Feistel</button>
               </div>
-              <details style="font-size:0.78rem; color:var(--text-secondary);">
-                <summary style="cursor:pointer; color:var(--gold);">Optional: Connect Live Gemini API Key (for open-ended presentation Q&amp;A)</summary>
-                <input type="password" class="form-input" id="aiGeminiKey" placeholder="Paste optional Gemini API key (never saved to server)" style="margin-top:8px; font-size:0.78rem;" />
-              </details>
+              <p class="ai-connection" id="aiBackendHint">Checking the server-side AI provider…</p>
             </div>
           </div>
         </div>
@@ -1011,7 +1011,7 @@
 
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">📋 Test Execution Console</h3>
+            <h2 class="card-title">📋 Test Execution Console</h2>
             <span class="tag tag-cyan" id="testStatusTag">Ready</span>
           </div>
           <div class="table-wrap">
@@ -1055,7 +1055,7 @@
         <!-- Inline Quick-Edit Panel (Hidden by default) -->
         <div class="card card-gold" id="teamEditorPanel" style="display:none; margin-bottom:22px;">
           <div class="card-header">
-            <h3 class="card-title">✎ Edit Team Members</h3>
+            <h2 class="card-title">✎ Edit Team Members</h2>
             <div class="btn-group" style="margin:0;">
               <button class="btn btn-emerald btn-sm" id="teamSaveEditsBtn">💾 Save Changes</button>
               <button class="btn btn-ghost btn-sm" id="teamResetEditsBtn">↺ Reset Defaults</button>

@@ -5,6 +5,7 @@ team-media/
 team-rendered/
 .env
 .env.*
+!.env.example
 data/operations.json
 *.log
 *.pdf

@@ -11,6 +11,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
+  // Associate the visible .form-label in each group with its control. Several
+  // templates render labels without a `for`, which leaves screen readers with
+  // unlabeled inputs; this runs once per render and is a no-op afterwards.
+  function enhanceFormLabels(root = document) {
+    root.querySelectorAll(".form-group").forEach(group => {
+      const label = group.querySelector("label.form-label");
+      if (!label) return;
+      const controls = [...group.querySelectorAll("input:not([type='hidden']), select, textarea")];
+      if (!controls.length) return;
+      const text = label.textContent.replace(/\s+/g, " ").trim();
+      controls.forEach(control => {
+        if (control.labels && control.labels.length) return;
+        if (control.getAttribute("aria-label") || control.getAttribute("aria-labelledby")) return;
+        if (controls.length === 1 && control.id) {
+          label.htmlFor = control.id;
+        } else if (text) {
+          control.setAttribute("aria-label", text);
+        }
+      });
+    });
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const t = $("toast");
@@ -47,7 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const sidebar = $("sidebar");
 
   function switchView(viewName, subTab = null) {
-    navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+    navBtns.forEach(b => {
+      const active = b.dataset.view === viewName;
+      b.classList.toggle("active", active);
+      if (active) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
     views.forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
     sidebar.classList.remove("open");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -55,10 +82,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (viewName === "substitution" && subTab) selectSubTab(subTab);
     if (viewName === "transposition" && subTab) selectTransTab(subTab);
     if (viewName === "modern" && subTab) selectModTab(subTab);
+
+    const heading = document.querySelector(`#view-${viewName} .page-title`);
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
   }
 
   navBtns.forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+  document.querySelector(".nav-btn.active")?.setAttribute("aria-current", "page");
   $("mobileMenuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") sidebar.classList.remove("open");
+  });
 
   // Quick-jump buttons & taxonomy chips
   document.querySelectorAll("[data-jump]").forEach(el => {
@@ -160,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.className = `hill-grid g${size}`;
     const defaults = size === 2 ? [2, 3, 3, 6] : [6, 24, 1, 13, 16, 10, 20, 17, 15]; // GYBNQKURP
     const vals = values || defaults;
-    grid.innerHTML = vals.map((v, i) => `<input type="number" class="form-input hill-cell" data-idx="${i}" value="${v}" />`).join("");
+    grid.innerHTML = vals.map((v, i) => `<input type="number" class="form-input hill-cell" aria-label="Matrix entry ${i + 1}" data-idx="${i}" value="${v}" />`).join("");
   }
 
   function selectSubTab(tab) {
@@ -169,6 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cfg = SUB_CONFIGS[tab];
     $("subFormulaStrip").innerHTML = cfg.formula;
     $("subKeyContainer").innerHTML = cfg.keysHtml;
+    enhanceFormLabels($("subKeyContainer"));
     $("subExtraVisual").innerHTML = "";
     $("subStepsContainer").innerHTML = "";
     $("subOutputBox").className = "output-box";
@@ -391,6 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cfg = TRANS_CONFIGS[tab];
     $("transFormulaStrip").innerHTML = cfg.formula;
     $("transKeyContainer").innerHTML = cfg.keysHtml;
+    enhanceFormLabels($("transKeyContainer"));
     $("transExtraVisual").innerHTML = "";
     $("transOutputBox").className = "output-box";
     $("transOutputBox").textContent = "Click Encrypt / Decrypt...";
@@ -827,15 +866,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================================
   $("aiSampleCaesar").addEventListener("click", () => {
     $("aiCipherInput").value = "WKH TXLFN EURZQ IRA MXPSV RYHU WKH ODCB GRJ DWWDFN DW GDZQ";
+    $("aiDeepOut").innerHTML = "";
     runAIClassify(); runAICrack();
   });
   $("aiSampleVig").addEventListener("click", () => {
     $("aiCipherInput").value = ClassicalCrypto.vigenere("ATTACKATDAWNTHESECUREMESSAGEFROMDELTAUNIVERSITYCRYPTOGRAPHYLAB", "LEMON", "encrypt").output;
+    $("aiDeepOut").innerHTML = "";
     runAIClassify(); runAICrack();
   });
   $("aiSampleSha").addEventListener("click", () => {
     $("aiCipherInput").value = ModernCrypto.sha256("Delta University Cryptography");
     $("aiCrackOut").innerHTML = "";
+    $("aiDeepOut").innerHTML = "";
     runAIClassify();
   });
 
@@ -888,6 +930,40 @@ document.addEventListener("DOMContentLoaded", () => {
   $("aiClassifyBtn").addEventListener("click", runAIClassify);
   $("aiCrackBtn").addEventListener("click", runAICrack);
 
+  // Deep AI analysis: local statistics are sent to the backend, then the LLM
+  // explains the evidence. The browser never sees the provider API key.
+  async function runAIDeepAnalysis() {
+    const input = $("aiCipherInput").value.trim();
+    const out = $("aiDeepOut");
+    if (!input) {
+      out.innerHTML = `<div class="output-box error">⚠ Paste a ciphertext or hash first.</div>`;
+      return;
+    }
+    const status = await CryptoAI.getBackendStatus();
+    if (!status.configured) {
+      out.innerHTML = `<div class="output-box error">⚠ Live AI is not configured. Add <code>AI_API_KEY</code> to the server <code>.env</code> and restart the backend.</div>`;
+      return;
+    }
+    out.innerHTML = `<div class="output-box ai-loading">🧠 Asking ${esc(status.providerLabel || status.provider)} for a deep analysis…</div>`;
+    try {
+      const result = await CryptoAI.analyzeWithAI(input);
+      const f = result.features || {};
+      out.innerHTML = `
+        <div class="output-box ai-analysis">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="tag tag-emerald">${esc(result.provider || "AI")} · ${esc(result.model || "")}</span>
+            ${f.family ? `<span class="tag tag-cyan">Local family: ${esc(f.family)}</span>` : ""}
+            ${f.bestShift ? `<span class="tag tag-gold">Best shift: ${esc(f.bestShift.shift)}</span>` : ""}
+          </div>
+          <div class="ai-analysis-text">${formatMdLite(result.analysis)}</div>
+        </div>`;
+      window.WegHAAnalytics?.recordAiRun(90);
+    } catch (error) {
+      out.innerHTML = `<div class="output-box error">⚠ ${esc(error.message || "AI analysis failed")}</div>`;
+    }
+  }
+  $("aiDeepAnalyzeBtn").addEventListener("click", runAIDeepAnalysis);
+
   // Security Auditor
   function runAIAudit() {
     const res = CryptoAI.auditSecurity($("aiKeyAuditInput").value, $("aiScenario").value);
@@ -908,7 +984,44 @@ document.addEventListener("DOMContentLoaded", () => {
   $("aiAuditBtn").addEventListener("click", runAIAudit);
   runAIAudit();
 
-  // AI Crypto Tutor Chat
+  // AI backend status + live tutor chat
+  function updateAiStatus(status) {
+    const tag = $("aiTutorModeTag");
+    const backend = $("aiEngineStatus");
+    const model = $("aiModelName");
+    const title = $("aiEngineTitle");
+    const note = $("aiEngineNote");
+    const hint = $("aiBackendHint");
+    if (!tag) return;
+    if (status.configured) {
+      tag.textContent = "Live AI connected";
+      tag.className = "tag tag-emerald";
+      backend.textContent = "LIVE";
+      backend.className = "signal-success";
+      backend.style.color = "";
+      model.textContent = status.model || status.provider || "—";
+      title.textContent = "Hybrid AI online";
+      note.textContent = "Local statistics run instantly and the tutor streams answers from the server-side provider.";
+      hint.textContent = `Connected to ${status.providerLabel || status.provider} (${status.model}). The API key stays on the server.`;
+      hint.dataset.mode = "live";
+    } else {
+      tag.textContent = "Offline course engine";
+      tag.className = "tag tag-gold";
+      backend.textContent = "OFFLINE";
+      backend.className = "";
+      backend.style.color = "var(--gold)";
+      model.textContent = "—";
+      title.textContent = "Local engine ready";
+      note.textContent = "Statistical classification, auto-cracking and key auditing work offline. Add AI_API_KEY to .env to enable the live tutor.";
+      hint.textContent = status.error
+        ? `AI backend: ${status.error} The built-in course engine is active.`
+        : "AI backend is not configured. The built-in course engine is active.";
+      hint.dataset.mode = "offline";
+    }
+    window.WegHAAnalytics?.setAiStatus(status);
+  }
+  CryptoAI.getBackendStatus().then(updateAiStatus);
+
   function appendChat(role, htmlText, badge = "") {
     const win = $("aiChatWindow");
     const div = document.createElement("div");
@@ -916,6 +1029,7 @@ document.addEventListener("DOMContentLoaded", () => {
     div.innerHTML = (role === "ai" ? `<strong>WEGHA AI${badge ? ` (${esc(badge)})` : ""}:</strong> ` : `<strong>You:</strong> `) + htmlText;
     win.appendChild(div);
     win.scrollTop = win.scrollHeight;
+    return div;
   }
 
   function formatMdLite(str) {
@@ -925,19 +1039,72 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/\n/g, "<br/>");
   }
 
+  let chatHistory = [];
+  let chatBusy = false;
+
   async function sendChat(customQ = null) {
+    if (chatBusy) return;
     const inp = $("aiChatInput");
     const q = (customQ !== null ? customQ : inp.value).trim();
     if (!q) return;
     if (customQ === null) inp.value = "";
+
     appendChat("user", esc(q));
-    const apiKey = $("aiGeminiKey").value;
-    if (apiKey.trim().length > 15) $("aiTutorModeTag").textContent = "Live Gemini API";
-    const resp = await CryptoAI.askTutor(q, apiKey);
-    appendChat("ai", formatMdLite(resp.answer), resp.source);
+    chatHistory.push({ role: "user", content: q });
+    chatHistory = chatHistory.slice(-10);
+
+    chatBusy = true;
+    $("aiChatSendBtn").disabled = true;
+    inp.disabled = true;
+
+    const bubble = appendChat("ai", "");
+    const thinking = document.createElement("span");
+    thinking.className = "ai-typing";
+    thinking.textContent = "thinking…";
+    bubble.appendChild(thinking);
+    const content = document.createElement("span");
+    content.className = "ai-stream-text";
+    bubble.appendChild(content);
+
+    let full = "";
+    try {
+      const resp = await CryptoAI.askTutor(q, {
+        history: chatHistory.slice(0, -1),
+        onDelta: (delta) => {
+          if (thinking.isConnected) thinking.remove();
+          full += delta;
+          content.textContent = full;
+          $("aiChatWindow").scrollTop = $("aiChatWindow").scrollHeight;
+        }
+      });
+      if (resp.cancelled) { bubble.remove(); return; }
+      if (!full) {
+        if (thinking.isConnected) thinking.remove();
+        full = resp.answer || "";
+        content.innerHTML = formatMdLite(full);
+      }
+      const badge = bubble.querySelector("strong");
+      if (badge) badge.textContent = `WEGHA AI (${resp.source || "AI"}):`;
+      if (resp.error) {
+        const note = document.createElement("div");
+        note.className = "ai-error-note";
+        note.textContent = `Live AI unavailable: ${resp.error}`;
+        bubble.appendChild(note);
+      }
+      chatHistory.push({ role: "assistant", content: full });
+      chatHistory = chatHistory.slice(-10);
+    } catch (error) {
+      bubble.remove();
+      appendChat("ai", `<span style="color:#fda4af;">⚠ ${esc(error.message || "AI request failed")}</span>`);
+    } finally {
+      chatBusy = false;
+      $("aiChatSendBtn").disabled = false;
+      inp.disabled = false;
+      inp.focus();
+    }
   }
   $("aiChatSendBtn").addEventListener("click", () => sendChat());
-  $("aiChatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+  $("aiChatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendChat(); } });
   document.querySelectorAll(".ai-quick-q").forEach(btn => btn.addEventListener("click", () => sendChat(btn.textContent)));
 
   // ========================================================================
@@ -1032,6 +1199,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="form-group" style="margin-bottom:8px;"><label class="form-label">Short contribution</label><textarea class="form-textarea tm-bio" data-i="${i}" rows="2">${esc(m.bio || "")}</textarea></div>
         <div class="form-group" style="margin-bottom:0;"><label class="form-label">Member photo</label><input type="file" accept="image/*" class="form-input tm-photo" data-i="${i}" /></div>
       </div>`).join("");
+    enhanceFormLabels($("teamEditorGrid"));
     document.querySelectorAll(".tm-photo").forEach(el => el.addEventListener("change", event => {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -1069,5 +1237,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("↺ Reset team roster to defaults");
   });
 
+  enhanceFormLabels();
   renderTeamCards();
 });

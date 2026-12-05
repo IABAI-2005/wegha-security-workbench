@@ -5,7 +5,8 @@
   "description": "WEGHA cryptography learning workbench with a local Node.js backend",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check lib/ai.js"
   },
   "engines": {
     "node": ">=18"
