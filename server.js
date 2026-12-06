@@ -816,6 +816,21 @@ function serveStatic(req, res, url) {
     return serveFile(req, res, path.join(ROOT, 'index.html'));
   }
 
+  if (pathname === '/presentation') {
+    res.writeHead(301, { Location: '/presentation/' });
+    return res.end();
+  }
+
+  if (pathname.startsWith('/presentation/')) {
+    const deckRoot = path.join(ROOT, 'presentation');
+    const requestedDeck = pathname.replace(/^\/presentation\/?/, '') || 'index.html';
+    const deckFile = path.resolve(deckRoot, requestedDeck);
+    if (deckFile !== deckRoot && !deckFile.startsWith(deckRoot + path.sep)) {
+      return fail(res, 404, 'Not found');
+    }
+    return serveFile(req, res, deckFile);
+  }
+
   let requested;
   if (pathname === '/' || pathname === '/login' || pathname === '/login.html') {
     requested = 'login.html';
