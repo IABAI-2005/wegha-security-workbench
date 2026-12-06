@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>WEGHA · Security Workbench — Project Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="presentation.css" />
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div id="grid" aria-hidden="true"></div>
+<div id="spotlight" aria-hidden="true"></div>
+
+<div id="stage" data-dir="next">
+  <main id="deck">
+
+    <!-- ============================ 01 · TITLE ============================ -->
+    <section class="slide slide-intro" data-title="Title" data-section="WEGHA" data-accent="#27d7e8"
+      data-notes="ابدأ بتعريف المشروع في جملة واحدة: منصة ويب تعليمية لتشفير الكلاسيكي والحديث. اذكر الجامعة والمشرفين ثم عرّف الفريق. اختم بجملة: كل خوارزمية هنا قابلة للتجربة والتتبع والتحقق.">
+      <div class="title-grid">
+        <div class="title-copy">
+          <div class="kicker reveal" style="--d:0ms">DELTA UNIVERSITY FOR SCIENCE &amp; TECHNOLOGY</div>
+          <h1 class="wordmark" aria-label="WEGHA">
+            <span style="--i:0">W</span><span style="--i:1">E</span><span style="--i:2">G</span><span style="--i:3">H</span><span style="--i:4">A</span>
+          </h1>
+          <p class="title-sub reveal" style="--d:460ms">A <b>Security Workbench</b> for classical &amp; modern cryptography.</p>
+          <div class="title-meta reveal" style="--d:560ms">
+            <div><span>COURSE</span><strong>Computer Security &amp; Cryptography</strong></div>
+            <div><span>SUPERVISORS</span><strong>Prof. Dr. Essam A. Hagras<br />Dr. Yasmin M. Alsakar</strong></div>
+          </div>
+          <div class="title-statline reveal" style="--d:660ms">
+            <span><b>7</b> engineers</span><i></i>
+            <span><b>24</b> verified vectors</span><i></i>
+            <span><b>1</b> live workbench</span>
+          </div>
+        </div>
+        <div class="title-visual reveal" style="--d:260ms">
+          <div class="wheel" id="wheel">
+            <div class="wheel-ring" id="wheelOuter"></div>
+            <div class="wheel-ring reverse" id="wheelInner"></div>
+            <div class="wheel-core"><span>W</span><em>WORKBENCH</em></div>
+          </div>
+          <div class="wheel-caption"><i></i> CAESAR WHEEL · LIVE</div>
+        </div>
+      </div>
+      <div class="title-hint">Press <kbd>→</kbd> to begin · <kbd>O</kbd> for slide grid · <kbd>N</kbd> for speaker notes</div>
+    </section>
+
+    <!-- ============================ 02 · PROBLEM ============================ -->
+    <section class="slide" data-title="The Problem" data-section="THE PROBLEM" data-accent="#ff6b85"
+      data-notes="المشكلة إن الطالب بيشوف المعادلات على السلايدs بس، ومايشوفش تأثير المفتاح على الحرف. ركّز على التلات نقاط: التجريد، غياب الـ feedback، وانفصال الكلاسيكي عن الحديث.">
+      <header class="s-head">
+        <span class="kicker">02 · THE PROBLEM</span>
+        <h2 class="s-title" data-scramble="Cryptography is taught as math. It should be experienced.">Cryptography is taught as math. It should be experienced.</h2>
+        <p class="s-lead">Three gaps turn a fascinating subject into a memorisation exercise.</p>
+      </header>
+      <div class="problem-grid">
+        <article class="glass p-card reveal" style="--d:120ms">
+          <span class="p-num">01</span>
+          <h3>Abstract by default</h3>
+          <p>Formulas on slides rarely show what a cipher does to a single character, a single bit, or a single round.</p>
+        </article>
+        <article class="glass p-card reveal" style="--d:240ms">
+          <span class="p-num">02</span>
+          <h3>No instant feedback</h3>
+          <p>Students can't see where a key fails, why a matrix is singular, or what the avalanche effect really looks like.</p>
+        </article>
+        <article class="glass p-card reveal" style="--d:360ms">
+          <span class="p-num">03</span>
+          <h3>Two disconnected worlds</h3>
+          <p>Classical ciphers and modern primitives live in separate chapters, with no shared, inspectable workflow.</p>
+        </article>
+      </div>
+      <div class="quote-strip reveal" style="--d:520ms">
+        <span class="q-mark">“</span>
+        <p>WEGHA turns every concept into a live, inspectable operation — from a Caesar shift to an authenticated AES-GCM payload.</p>
+      </div>
+    </section>
+
+    <!-- ============================ 03 · SOLUTION ============================ -->
+    <section class="slide" data-title="The Solution" data-section="THE SOLUTION" data-accent="#27d7e8"
+      data-notes="دي الإجابة على المشكلة: منصة واحدة فيها كل حاجة. اقرأ الأرقام الكبيرة بسرعة واشرح إن المشروع بيشتغل offline بعد تشغيل السيرفر، والـ backend اختياري للتحقق.">
+      <header class="s-head">
+        <span class="kicker">03 · THE SOLUTION</span>
+        <h2 class="s-title">One workbench. Every cipher. <span class="grad">Full visibility.</span></h2>
+        <p class="s-lead">A single dashboard where algorithms are not just described — they are executed, traced, attacked, and verified.</p>
+      </header>
+      <div class="stat-row">
+        <div class="glass stat reveal" style="--d:120ms"><span class="stat-v" data-count="24" data-suffix="+">0</span><span class="stat-l">interactive modules</span><span class="stat-s">Classical · Modern · AI</span></div>
+        <div class="glass stat reveal" style="--d:220ms"><span class="stat-v" data-count="24" data-suffix="">0</span><span class="stat-l">verified test vectors</span><span class="stat-s">Lectures + NIST / FIPS</span></div>
+        <div class="glass stat reveal" style="--d:320ms"><span class="stat-v" data-count="8" data-suffix="">0</span><span class="stat-l">REST endpoints</span><span class="stat-s">Health · Crypto · Analyze</span></div>
+        <div class="glass stat reveal" style="--d:420ms"><span class="stat-v" data-count="100" data-suffix="%">0</span><span class="stat-l">client-side capable</span><span class="stat-s">Runs offline after boot</span></div>
+      </div>
+      <div class="feature-strip reveal" style="--d:540ms">
+        <span>Live validation</span><i></i><span>Step-by-step traces</span><i></i><span>Attack &amp; audit tools</span><i></i><span>Automated verification</span>
+      </div>
+    </section>
+
+    <!-- ============================ 04 · ARCHITECTURE ============================ -->
+    <section class="slide" data-title="Architecture" data-section="ARCHITECTURE" data-accent="#9b8cff"
+      data-notes="اشرح الطبقات التلاتة: واجهة، محركات، وباك-إند Node اختياري. أكد إن المشروع بدون frameworks وبدون build step، وده يخليه سهل الشرح والتقييم.">
+      <header class="s-head">
+        <span class="kicker">04 · ARCHITECTURE</span>
+        <h2 class="s-title">Three layers. <span class="grad">Zero frameworks.</span></h2>
+        <p class="s-lead">A clean split between what the learner sees, what computes the crypto, and what verifies it server-side.</p>
+      </header>
+      <div class="arch">
+        <div class="arch-row">
+          <div class="glass arch-node reveal" style="--d:120ms">
+            <span class="node-tag">01 · PRESENTATION</span>
+            <strong>Browser UI</strong>
+            <p>index.html · style.css · theme.css · app.js · guarded shell</p>
+            <div class="node-chips"><i>7 views</i><i>2 themes</i><i>0 frameworks</i></div>
+          </div>
+          <div class="arch-link"><span></span></div>
+          <div class="glass arch-node reveal" style="--d:240ms">
+            <span class="node-tag">02 · ENGINES</span>
+            <strong>Crypto core</strong>
+            <p>classical.js · modern.js · ai-engine.js · tests.js</p>
+            <div class="node-chips"><i>18 schemes</i><i>DES / AES / RSA</i><i>24 tests</i></div>
+          </div>
+          <div class="arch-link"><span></span></div>
+          <div class="glass arch-node reveal" style="--d:360ms">
+            <span class="node-tag">03 · BACKEND</span>
+            <strong>Node REST API</strong>
+            <p>server.js · node:crypto · JSON audit log</p>
+            <div class="node-chips"><i>8 routes</i><i>scrypt KDF</i><i>AES-GCM</i></div>
+          </div>
+        </div>
+        <div class="arch-flow reveal" style="--d:480ms">
+          <span class="flow-pill">UI event</span><i>→</i>
+          <span class="flow-pill">engine call</span><i>→</i>
+          <span class="flow-pill">optional REST</span><i>→</i>
+          <span class="flow-pill">verified result</span>
+        </div>
+        <div class="stackrow reveal" style="--d:560ms">
+          <span>Vanilla JavaScript</span><span>Node.js 18+</span><span>REST</span><span>scrypt</span><span>AES-GCM</span><span>Offline-first</span><span>No build step</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 05 · CLASSICAL ============================ -->
+    <section class="slide" data-title="Classical Cryptography" data-section="CLASSICAL CRYPTOGRAPHY" data-accent="#f5b942"
+      data-notes="دي أكبر مجموعة في المشروع: 18 خوارزمية كلاسيكية. ركّز على إن كل خوارزمية ليها matrix أو trace، وإن أمثلة المحاضرات موجودة كأزرار جاهزة.">
+      <header class="s-head">
+        <span class="kicker">05 · CLASSICAL CRYPTOGRAPHY</span>
+        <h2 class="s-title">18 classical schemes — <span class="grad">each one inspectable.</span></h2>
+        <p class="s-lead">Not just encrypt / decrypt: every scheme exposes its math, its matrix, and its failure cases.</p>
+      </header>
+      <div class="classic-grid">
+        <div class="classic-copy">
+          <div class="group reveal" style="--d:120ms">
+            <span class="group-label">SUBSTITUTION</span>
+            <div class="chipset">
+              <span>Caesar</span><span>Additive</span><span>Multiplicative</span><span>Affine</span><span>Playfair 5×5</span><span>Hill 2×2</span><span>Hill 3×3</span><span>Vigenère</span><span>Autokey</span><span>One-Time Pad</span>
+            </div>
+          </div>
+          <div class="group reveal" style="--d:240ms">
+            <span class="group-label">TRANSPOSITION</span>
+            <div class="chipset">
+              <span>Rail Fence</span><span>Row</span><span>Block</span><span>Combined</span><span>Double</span><span>Keyless</span>
+            </div>
+          </div>
+          <div class="group reveal" style="--d:360ms">
+            <span class="group-label">MACHINES &amp; ANALYSIS</span>
+            <div class="chipset">
+              <span>Enigma 3-rotor</span><span>Kasiski</span><span>IC analysis</span><span>LSB stego</span><span>Zero-width text</span>
+            </div>
+          </div>
+          <div class="callout reveal" style="--d:480ms">Every lab ships with lecture presets, live validation, and a step-by-step verification table.</div>
+        </div>
+        <div class="playfair reveal" style="--d:260ms">
+          <div class="pf-head"><span>PLAYFAIR 5×5</span><em>KEYWORD · MONARCHY</em></div>
+          <div class="pf-grid" id="playfairGrid"></div>
+          <div class="pf-foot">I/J merged · digraph rules · row / column / rectangle</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 06 · MODERN ============================ -->
+    <section class="slide" data-title="Modern Cryptography" data-section="MODERN CRYPTOGRAPHY" data-accent="#38e0a5"
+      data-notes="هنا الانتقال للحديث: DES و3DES وAES وRSA والـ hashing. أكد إن الـ DES trace بيوري كل الـ 16 round، وإن الـ avalanche analyzer بيثبت فرق بت واحد.">
+      <header class="s-head">
+        <span class="kicker">06 · MODERN CRYPTOGRAPHY</span>
+        <h2 class="s-title">From Feistel rounds to <span class="grad">authenticated encryption.</span></h2>
+        <p class="s-lead">Teaching-grade implementations that stay open — and production-grade crypto on the Node path.</p>
+      </header>
+      <div class="modern-grid">
+        <div class="modern-copy">
+          <div class="m-item reveal" style="--d:120ms"><b>DES</b><span>Full 16-round Feistel trace — L, R, F and subkeys at every step.</span></div>
+          <div class="m-item reveal" style="--d:200ms"><b>2DES · 3DES</b><span>Meet-in-the-middle reasoning and keying options.</span></div>
+          <div class="m-item reveal" style="--d:280ms"><b>AES-128 / 256</b><span>SubBytes, ShiftRows, MixColumns, AddRoundKey — visualised.</span></div>
+          <div class="m-item reveal" style="--d:360ms"><b>RSA</b><span>BigInt key generation, OAEP encryption, modular exponentiation.</span></div>
+          <div class="m-item reveal" style="--d:440ms"><b>SHA-1 / 256 / 512</b><span>Digests with bit-level comparison.</span></div>
+          <div class="m-item reveal" style="--d:520ms"><b>Avalanche analyzer</b><span>Flip one character and watch ~50% of the bits change.</span></div>
+        </div>
+        <div class="modern-visual reveal" style="--d:320ms">
+          <div class="aes-panel">
+            <div class="aes-head"><span>AES STATE</span><em>ROUND <b id="aesRound">07</b>/16</em></div>
+            <div class="aes-grid" id="aesGrid"></div>
+            <div class="aes-caption">16 bytes · 4×4 state matrix</div>
+          </div>
+          <div class="avalanche">
+            <div class="av-head"><span>AVALANCHE EFFECT</span><b><span id="avalancheValue" data-count="51" data-suffix="%">0</span> bits flipped</b></div>
+            <div class="av-track"><span class="av-fill"></span></div>
+            <div class="av-scale"><i>0%</i><i>50% ideal</i><i>100%</i></div>
+          </div>
+          <div class="des-ticks" id="desTicks" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 07 · AI LAB ============================ -->
+    <section class="slide" data-title="AI Lab" data-section="AI LAB" data-accent="#9b8cff"
+      data-notes="الـ AI هنا مش مجرد chatbot: فيه classifier وcracker وkey auditor ومدرّس. اشرح إن كل ده بيشتغل offline، وإن Gemini اختياري ومفتاحه مابيتخزنش على السيرفر.">
+      <header class="s-head">
+        <span class="kicker">07 · AI LAB</span>
+        <h2 class="s-title">An analyst, a cracker, and a tutor — <span class="grad">on device.</span></h2>
+        <p class="s-lead">Heuristics and scoring run locally; an optional Gemini call adds open-ended tutoring.</p>
+      </header>
+      <div class="ai-grid">
+        <div class="ai-cards">
+          <article class="glass ai-card reveal" style="--d:120ms"><span class="ai-ico">◈</span><h3>Cipher Identifier</h3><p>Index of coincidence, frequency fingerprinting, and 26 Caesar previews.</p></article>
+          <article class="glass ai-card reveal" style="--d:220ms"><span class="ai-ico">⚡</span><h3>Auto-Cracker</h3><p>Brute-force and scoring pipelines that recover plausible plaintext.</p></article>
+          <article class="glass ai-card reveal" style="--d:320ms"><span class="ai-ico">🛡</span><h3>Key Auditor</h3><p>Entropy, patterns, reuse and length — with concrete recommendations.</p></article>
+          <article class="glass ai-card reveal" style="--d:420ms"><span class="ai-ico">✦</span><h3>Course Tutor</h3><p>A curated knowledge base, plus optional Gemini for free-form questions.</p></article>
+        </div>
+        <div class="ai-visual reveal" style="--d:300ms">
+          <div class="scanner"><span class="scan-ring"></span><span class="scan-ring r2"></span><span class="scan-sweep"></span><span class="scan-core">AI</span></div>
+          <div class="conf-list">
+            <div class="conf"><span>Caesar / monoalphabetic</span><b>92%</b><div class="conf-track"><i style="--w:.92"></i></div></div>
+            <div class="conf"><span>Vigenère / polyalphabetic</span><b>61%</b><div class="conf-track"><i style="--w:.61"></i></div></div>
+            <div class="conf"><span>Hash / non-text input</span><b>27%</b><div class="conf-track"><i style="--w:.27"></i></div></div>
+          </div>
+          <div class="ai-note">Keys are never persisted server-side. The optional API key stays in the browser tab.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 08 · VERIFICATION ============================ -->
+    <section class="slide" data-title="Verification &amp; Security" data-section="VERIFICATION &amp; SECURITY" data-accent="#38e0a5"
+      data-notes="دي نقطة القوة: 24 اختبار، منها حالات سلبية زي المفتاح الغلط والتلاعب. واشرح ممارسات الأمان في السيرفر: scrypt وGCM وtimingSafeEqual. واذكر بصراحة إن الـ login تجريبي.">
+      <header class="s-head">
+        <span class="kicker">08 · VERIFICATION &amp; SECURITY</span>
+        <h2 class="s-title">Verified against lectures <span class="grad">and standards.</span></h2>
+        <p class="s-lead">The demo is only convincing if the expected failures fail in the expected way.</p>
+      </header>
+      <div class="verify-grid">
+        <div class="glass verify-card reveal" style="--d:120ms">
+          <div class="verify-head"><span>24-CASE SUITE</span><b>24 / 24</b></div>
+          <div class="verify-dots" id="verifyDots"></div>
+          <ul class="verify-list">
+            <li>Lecture examples reproduced exactly</li>
+            <li>NIST / FIPS vectors for DES and AES</li>
+            <li>Negative tests: wrong key, tampering, singular matrix</li>
+            <li>Per-case pass/fail report with timing</li>
+          </ul>
+        </div>
+        <div class="glass security-card reveal" style="--d:240ms">
+          <div class="verify-head"><span>SERVER-SIDE PRACTICES</span><b class="em">HARDENED</b></div>
+          <ul class="shield-list">
+            <li><i>✓</i> scrypt key derivation for AES passphrases</li>
+            <li><i>✓</i> AES-GCM authentication tag verification</li>
+            <li><i>✓</i> Encrypt-then-MAC for the CBC path</li>
+            <li><i>✓</i> <code>timingSafeEqual</code> tag comparison</li>
+            <li><i>✓</i> Sanitised audit log — no secrets, no keys</li>
+            <li><i>✓</i> Private keys never written to history</li>
+          </ul>
+          <div class="caveat"><b>Honest limitation:</b> the sign-in is a local demo gate. Real authentication, HTTPS, sessions and rate limiting are required before public deployment.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 09 · DESIGN ============================ -->
+    <section class="slide" data-title="Design System" data-section="DESIGN SYSTEM" data-accent="#f5b942"
+      data-notes="التصميم جزء من الشرح: نظام ألوان دلالي، وضعين، وحركة بتحترم reduced-motion. أشر إن الواجهة responsive وبتشتغل على الموبايل والتابلت.">
+      <header class="s-head">
+        <span class="kicker">09 · DESIGN SYSTEM</span>
+        <h2 class="s-title">A system that survives <span class="grad">both themes and every screen.</span></h2>
+        <p class="s-lead">Semantic tokens, glass surfaces, and motion that can be switched off without losing meaning.</p>
+      </header>
+      <div class="design-grid">
+        <div class="design-visual reveal" style="--d:140ms">
+          <div class="palette">
+            <div class="swatch" style="--c:#27d7e8"><span>CYAN</span><b>#27D7E8</b></div>
+            <div class="swatch" style="--c:#f5b942"><span>GOLD</span><b>#F5B942</b></div>
+            <div class="swatch" style="--c:#38e0a5"><span>EMERALD</span><b>#38E0A5</b></div>
+            <div class="swatch" style="--c:#9b8cff"><span>VIOLET</span><b>#9B8CFF</b></div>
+            <div class="swatch" style="--c:#ff6b85"><span>ROSE</span><b>#FF6B85</b></div>
+          </div>
+          <div class="theme-previews">
+            <div class="theme-tile dark"><span>DARK</span><i></i><i></i><i></i></div>
+            <div class="theme-tile light"><span>LIGHT</span><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="design-copy">
+          <div class="d-item reveal" style="--d:200ms"><b>Semantic tokens</b><span>One set of surfaces, borders and text roles shared by both themes.</span></div>
+          <div class="d-item reveal" style="--d:280ms"><b>Responsive rail</b><span>Icon-first sidebar on desktop, full navigation on mobile.</span></div>
+          <div class="d-item reveal" style="--d:360ms"><b>Motion layer</b><span>Boot sequence, ripples, telemetry — all disabled under <code>prefers-reduced-motion</code>.</span></div>
+          <div class="d-item reveal" style="--d:440ms"><b>Accessible focus</b><span>Keyboard states, readable contrast, and labelled controls.</span></div>
+          <div class="design-stats reveal" style="--d:520ms">
+            <span><b>2</b> themes</span><span><b>3</b> breakpoints</span><span><b>60</b> fps target</span><span><b>0</b> CSS frameworks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 10 · IMPACT ============================ -->
+    <section class="slide" data-title="Impact" data-section="WHY IT MATTERS" data-accent="#27d7e8"
+      data-notes="الهدف التعليمي: يشوف، يكسر، يثبت، ويفهم. اربط كل قدرة بمخرَج ملموس في المنصة.">
+      <header class="s-head">
+        <span class="kicker">10 · WHY IT MATTERS</span>
+        <h2 class="s-title">What changes <span class="grad">for the learner.</span></h2>
+        <p class="s-lead">Four verbs that turn a topic into a skill.</p>
+      </header>
+      <div class="impact-grid">
+        <article class="glass impact-card reveal" style="--d:120ms"><span class="impact-k">SEE IT</span><h3>Visual traces</h3><p>Rounds, matrices, shifts and bit flips are rendered, not hidden behind a function call.</p></article>
+        <article class="glass impact-card reveal" style="--d:220ms"><span class="impact-k">BREAK IT</span><h3>Attack tools</h3><p>Classifier, cracker and key auditor turn theory into a measurable attempt.</p></article>
+        <article class="glass impact-card reveal" style="--d:320ms"><span class="impact-k">PROVE IT</span><h3>Verified outputs</h3><p>24 automated vectors guard every behaviour that the demo depends on.</p></article>
+        <article class="glass impact-card reveal" style="--d:420ms"><span class="impact-k">EXPLAIN IT</span><h3>Contextual tutor</h3><p>The course-trained assistant answers questions about the exact lab on screen.</p></article>
+      </div>
+      <div class="impact-strip reveal" style="--d:540ms"><span>Classical</span><i>→</i><span>Modern</span><i>→</i><span>Analysis</span><i>→</i><span>Verification</span><i>→</i><span>Understanding</span></div>
+    </section>
+
+    <!-- ============================ 11 · ROADMAP ============================ -->
+    <section class="slide" data-title="Roadmap" data-section="ROADMAP" data-accent="#ff6b85"
+      data-notes="كن صريح: ده demo متكامل مش منتج أمني جاهز للنشر. اشرح الخطوات الجاية: auth حقيقي، قاعدة بيانات، rate limiting، وi18n.">
+      <header class="s-head">
+        <span class="kicker">11 · ROADMAP</span>
+        <h2 class="s-title">From demo <span class="grad">to deployable platform.</span></h2>
+        <p class="s-lead">What exists today — and what a production version still needs.</p>
+      </header>
+      <div class="roadmap">
+        <div class="road-line"><span></span></div>
+        <div class="road-grid">
+          <div class="road-node reveal" style="--d:120ms"><span class="road-dot"></span><em>NOW</em><h3>Offline workbench</h3><p>24 vectors, AI lab, 7 views, REST API, zero build step.</p></div>
+          <div class="road-node reveal" style="--d:240ms"><span class="road-dot"></span><em>NEXT</em><h3>Real identity</h3><p>Server sessions, HTTPS, rate limiting, and role management.</p></div>
+          <div class="road-node reveal" style="--d:360ms"><span class="road-dot"></span><em>LATER</em><h3>Multi-user</h3><p>Persistent storage, shared workspaces, and audit export.</p></div>
+          <div class="road-node reveal" style="--d:480ms"><span class="road-dot"></span><em>VISION</em><h3>Platform</h3><p>WASM crypto, multilingual UI, and a mobile PWA.</p></div>
+        </div>
+      </div>
+      <div class="caveat wide reveal" style="--d:580ms"><b>Positioning:</b> a verified educational workbench, explicitly not a production security product — and it says so in the README.</div>
+    </section>
+
+    <!-- ============================ 12 · TEAM ============================ -->
+    <section class="slide" id="teamOverview" data-title="The Team" data-section="THE TEAM" data-accent="#27d7e8"
+      data-notes="قدّم الفريق كسبع تخصصات متكاملة. اضغط على أي كارت للانتقال لصفحة العضو، وبعدها هنعرض لكل عضو سلايد تعريف وسلايد مساهمة.">
+      <header class="s-head">
+        <span class="kicker">12 · THE TEAM</span>
+        <h2 class="s-title">Seven specialists. <span class="grad">One workbench.</span></h2>
+        <p class="s-lead">Click any profile to jump to that member's introduction and contribution.</p>
+      </header>
+      <div class="team-row" id="teamRow"></div>
+      <div class="team-foot reveal" style="--d:600ms">Computer Security &amp; Cryptography · Delta University for Science and Technology</div>
+    </section>
+
+    <!-- ============================ CLOSING ============================ -->
+    <section class="slide s-thanks" data-title="Thank You" data-section="THANK YOU" data-accent="#27d7e8"
+      data-notes="اشكر المشرفين والفريق، وافتح باب الأسئلة. لو فيه ديمو مباشر، ده أفضل وقت.">
+      <div class="thanks-grid">
+        <div class="thanks-copy">
+          <span class="kicker reveal" style="--d:0ms">WEGHA · SECURITY WORKBENCH</span>
+          <h1 class="thanks-title"><span class="reveal" style="--d:120ms">Thank</span><span class="reveal grad" style="--d:220ms">you.</span></h1>
+          <p class="thanks-sub reveal" style="--d:340ms">Questions, critique, and the live demo are all welcome.</p>
+          <div class="discuss reveal" style="--d:400ms">
+            <span>DISCUSSION PROMPTS</span>
+            <ul>
+              <li>Where would real authentication and sessions change the architecture?</li>
+              <li>Which cipher is easiest to break here — and what makes it weak?</li>
+              <li>How would you extend verification beyond 24 vectors?</li>
+            </ul>
+          </div>
+          <div class="thanks-meta reveal" style="--d:440ms">
+            <div><span>SUPERVISORS</span><b>Prof. Dr. Essam A. Hagras · Dr. Yasmin M. Alsakar</b></div>
+            <div><span>REPOSITORY</span><b>github.com/IABAI-2005/wegha-security-workbench</b></div>
+          </div>
+        </div>
+        <div class="thanks-visual reveal" style="--d:260ms">
+          <div class="thanks-ring"></div>
+          <div class="thanks-ring r2"></div>
+          <div class="thanks-core">W</div>
+          <div class="thanks-team" id="thanksTeam"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================ CHROME ============================ -->
+<header id="chrome">
+  <div class="brand"><b>W</b><span>WEGHA</span><em>SECURITY WORKBENCH</em></div>
+  <div class="section-label" id="sectionLabel">TITLE</div>
+  <div class="controls">
+    <button type="button" data-act="notes">Notes <kbd>N</kbd></button>
+    <button type="button" data-act="overview">Grid <kbd>O</kbd></button>
+    <button type="button" data-act="full">Full <kbd>F</kbd></button>
+    <button type="button" data-act="help">?</button>
+  </div>
+</header>
+<div id="progress"><span id="progressBar"></span></div>
+<footer id="footer">
+  <span id="slideCounter">01 / 27</span>
+  <span class="foot-hint">← → navigate · Space next · ? shortcuts</span>
+</footer>
+
+<!-- ============================ OVERLAYS ============================ -->
+<div id="overview" class="overlay" role="dialog" aria-label="Slide overview">
+  <div class="overlay-head"><span>SLIDE GRID</span><button type="button" data-close>Close <kbd>Esc</kbd></button></div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<aside id="notes" role="dialog" aria-label="Speaker notes">
+  <div class="notes-head"><span>SPEAKER NOTES</span><button type="button" data-close>Close <kbd>Esc</kbd></button></div>
+  <div class="notes-title" id="notesTitle"></div>
+  <div class="notes-body" id="notesBody" dir="rtl"></div>
+</aside>
+
+<div id="help" class="overlay" role="dialog" aria-label="Keyboard shortcuts">
+  <div class="help-card">
+    <div class="overlay-head"><span>SHORTCUTS</span><button type="button" data-close>Close</button></div>
+    <dl>
+      <div><dt>→ · Space · PgDn</dt><dd>Next slide</dd></div>
+      <div><dt>← · PgUp</dt><dd>Previous slide</dd></div>
+      <div><dt>Home / End</dt><dd>First / last slide</dd></div>
+      <div><dt>O</dt><dd>Slide grid</dd></div>
+      <div><dt>N</dt><dd>Speaker notes (Arabic)</dd></div>
+      <div><dt>F</dt><dd>Fullscreen</dd></div>
+      <div><dt>Esc</dt><dd>Close overlays</dd></div>
+    </dl>
+  </div>
+</div>
+
+<noscript><div class="noscript">This presentation needs JavaScript. Open <b>CryptoVault_AI/presentation.html</b> in a modern browser.</div></noscript>
+<script src="presentation.js"></script>
+</body>
+</html>

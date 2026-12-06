@@ -43,11 +43,11 @@ const DEFAULT_TEAM_MEMBERS = [
   },
   {
     slot: "04",
-    name: "Mohamed Mahmoud Abdelkhaleq",
+    name: "Mohamed Mahmoud Elgawiesh",
     studentId: "4241177",
     role: "Modern Cryptography",
     bio: "Contributes to AES, RSA, hashing, and the modern cryptography visual explanations.",
-    photo: "assets/team/mohamed-mahmoud-abdelkhaleq.png",
+    photo: "assets/team/mohamed-mahmoud-elgawiesh.png",
     tags: ["Playfair", "Hill", "Kasiski"]
   },
   {

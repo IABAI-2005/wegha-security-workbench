@@ -1154,7 +1154,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const saved = localStorage.getItem(TEAM_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === 7) return parsed;
+        if (Array.isArray(parsed) && parsed.length === 7) {
+          return parsed.map(member => member && member.name === "Mohamed Mahmoud Abdelkhaleq"
+            ? { ...member, name: "Mohamed Mahmoud Elgawiesh", photo: "assets/team/mohamed-mahmoud-elgawiesh.png" }
+            : member);
+        }
       }
     } catch {}
     return DEFAULT_TEAM_MEMBERS.map(m => ({ ...m, tags: [...m.tags] }));

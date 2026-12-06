@@ -101,6 +101,18 @@ Then use **Automated Tests** inside the dashboard. The current client suite cove
 
 For the AI path, open **AI Cryptanalyst Lab**: the status strip should read `LIVE` when a provider key is configured, and `Deep AI Analysis` should stream a reasoned second opinion. With no key, the same controls fall back to the local engine and the built-in course tutor.
 
+## Project presentation
+
+An interactive 27-slide deck for the project discussion lives in `presentation/` and is published at:
+
+**https://iabai-2005.github.io/wegha-security-workbench/presentation/**
+
+- Open `presentation/index.html` directly in a browser, or run `npm start` and visit `http://localhost:8000/presentation/`.
+- Keep the repository layout intact: the deck loads member photos from `CryptoVault_AI/assets/team/`.
+- Controls: `←` / `→` navigate, `O` opens the slide grid, `N` opens Arabic speaker notes, `F` toggles fullscreen, `?` lists every shortcut.
+- The content is in English; the speaker notes are in Arabic so each member can present their own two slides.
+- The old `CryptoVault_AI/presentation.html` link redirects to the clean URL.
+
 ## Sharing with the team
 
 1. Clone the repository.
