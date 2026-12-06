@@ -20,6 +20,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 fs.copyFileSync(path.join(root, 'index.html'), path.join(outDir, 'index.html'));
 fs.cpSync(path.join(root, 'CryptoVault_AI'), path.join(outDir, 'CryptoVault_AI'), { recursive: true });
+fs.cpSync(path.join(root, 'presentation'), path.join(outDir, 'presentation'), { recursive: true });
 
 fs.writeFileSync(
   path.join(outDir, '404.html'),
@@ -32,4 +33,4 @@ fs.writeFileSync(
   'utf8',
 );
 
-console.log('Static assets copied to public/ (index.html, CryptoVault_AI/, 404.html)');
+console.log('Static assets copied to public/ (index.html, CryptoVault_AI/, presentation/, 404.html)');
